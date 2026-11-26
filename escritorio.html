@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escritorio 3D | Braian Fernandez</title>
+  <meta name="description" content="Escritorio 3D interactivo del portfolio de Braian Fernandez: proyectos, terminal y un mini CTF.">
+  <meta name="theme-color" content="#05080d">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/desk.css">
+  <script src="js/vendor/three.min.js" defer></script>
+  <script src="js/desk-data.js" defer></script>
+  <script src="js/desk-cert.js" defer></script>
+  <script src="js/desk-os.js" defer></script>
+  <script src="js/desk.js" defer></script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <!-- pantalla de carga / bienvenida -->
+  <div class="dk-intro" id="dkIntro">
+    <div class="dk-intro-box">
+      <p class="dk-kick">Portfolio · modo escritorio</p>
+      <h1>El escritorio de Braian</h1>
+      <p>Arrastrá para mirar alrededor y hacé clic en los objetos: el monitor es un sistema operativo con mis proyectos, el teclado abre una terminal y hay tres flags escondidas.</p>
+      <div class="dk-load" id="dkLoad"><span></span></div>
+      <div class="dk-intro-actions">
+        <button type="button" class="dk-btn dk-btn-main" id="dkEnter" disabled>Cargando…</button>
+        <a class="dk-btn" href="index.html">Ver versión clásica</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- barra superior -->
+  <header class="dk-hud" id="dkHud">
+    <a class="dk-btn dk-sm" href="index.html">← Versión clásica</a>
+    <span class="dk-title">Escritorio 3D</span>
+    <span class="dk-flags" id="dkFlags" title="Flags encontradas">⚑ 0/3 flags</span>
+    <button type="button" class="dk-btn dk-sm" id="dkReset">Vista general</button>
+  </header>
+
+  <!-- accesos directos (también para teclado y lectores de pantalla) -->
+  <nav class="dk-spots" id="dkSpots" aria-label="Objetos del escritorio"></nav>
+
+  <div class="dk-tip" id="dkTip" aria-hidden="true"></div>
+
+  <!-- tarjeta lateral de cada objeto -->
+  <aside class="dk-card" id="dkCard" hidden aria-live="polite">
+    <button type="button" class="dk-x" id="dkCardX" aria-label="Cerrar">✕</button>
+    <div id="dkCardBody"></div>
+  </aside>
+
+  <!-- sistema operativo del monitor -->
+  <div class="os" id="os" hidden role="dialog" aria-label="Sistema operativo del monitor">
+    <div class="os-desk" id="osDesk"></div>
+    <div class="os-wins" id="osWins"></div>
+    <div class="os-bar">
+      <button type="button" class="os-start" id="osOff" title="Salir del monitor">⏻ Salir</button>
+      <div class="os-tasks" id="osTasks"></div>
+      <span class="os-clock" id="osClock"></span>
+    </div>
+  </div>
+
+  <!-- certificado en tamaño completo -->
+  <div class="dk-light" id="dkLight" hidden role="dialog" aria-modal="true" aria-label="Google Cybersecurity Certificate">
+    <figure>
+      <img src="assets/certificado-google-cybersecurity.webp" width="1650" height="1275" alt="Google Cybersecurity Certificate de Braian Fabricio Fernandez, emitido el 7 de febrero de 2026 a través de Coursera, con los 9 cursos del programa.">
+      <figcaption>
+        <span>Google Cybersecurity Certificate · 7 de febrero de 2026</span>
+        <a href="https://coursera.org/verify/professional-cert/M7GS99PLLM5I" target="_blank" rel="noopener noreferrer">Verificar en Coursera ↗</a>
+      </figcaption>
+    </figure>
+    <button type="button" class="dk-x dk-light-x" id="dkLightX" aria-label="Cerrar">✕</button>
+  </div>
+
+  <div class="dk-toast" id="dkToast" role="status" hidden></div>
+
+  <noscript><p class="dk-nojs">Esta vista necesita JavaScript. <a href="index.html">Abrí la versión clásica del portfolio</a>.</p></noscript>
+</body>
+</html>

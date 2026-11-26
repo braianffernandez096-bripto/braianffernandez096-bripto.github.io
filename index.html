@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO y metadatos: si cambiás tu titular, actualizá <title>, "description" y los tags "og:". -->
+  <title>Braian Fernandez | Portfolio de ciberseguridad</title>
+  <meta name="description" content="Portfolio de Braian Fernandez, con Google Cybersecurity Certificate. Laboratorios de detección de amenazas, respuesta a incidentes e IAM con Wazuh, Elastic Stack, Sysmon y n8n.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Braian Fernandez | Portfolio de ciberseguridad">
+  <meta property="og:description" content="Laboratorios documentados de detección de amenazas, respuesta a incidentes e IAM con Wazuh, Elastic Stack, Sysmon y n8n.">
+  <meta name="theme-color" content="#0d1218">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Seguridad: solo recursos de este mismo sitio. Sin trackers, sin scripts ni estilos inline. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/boot.js"></script>
+  <script src="js/vendor/anime.min.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/glass-fx.js" defer></script>
+  <script src="js/anim.js" defer></script>
+  <script src="js/chain-sim.js" defer></script>
+</head>
+<body>
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Pantalla de bienvenida">
+    <div class="intro-scan" aria-hidden="true"><i></i></div>
+    <button type="button" class="intro-btn" id="introGo" aria-label="Presioname: entrar al portafolio de Braian Fernandez">
+      <span class="intro-radar" id="introRadar" aria-hidden="true"></span>
+      <span class="intro-sign" aria-hidden="true">
+        <span class="intro-arrow"><i>&lt;</i><i>&lt;</i><i>&lt;</i></span>
+        <span class="intro-code"><span class="intro-ps">$</span><span class="intro-sign-txt">PRESIONAME</span><span class="intro-cur">_</span></span>
+      </span>
+    </button>
+    <div class="term" id="term" aria-hidden="true">
+      <div class="term-bar"><span class="term-ico"></span><span class="term-title">Administrador: Símbolo del sistema</span><span class="term-win"><i>&#8212;</i><i>&#9633;</i><i>&#10005;</i></span></div>
+      <div class="term-out" id="termOut"></div>
+    </div>
+  </div>
+  <div class="wipe-edge" aria-hidden="true"></div>
+  <div class="welcome" id="welcome" role="status" aria-live="polite"></div>
+  <canvas id="pageRain" class="page-rain" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio">
+        <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0fa596"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs><path d="M20 3 34 8.5V19c0 8.4-5.8 15.4-14 18-8.2-2.6-14-9.6-14-18V8.5Z" fill="url(#lg)"/><path d="M13 20.5l4.5 4.5 9.5-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Braian Fernandez
+      </a>
+      <nav aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#formacion">Formación</a></li>
+          <li><a href="#experiencia">Experiencia</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="tools">
+        <button class="btn btn-sm kbtn" id="btnPal" type="button" aria-label="Buscar secciones y proyectos (Ctrl+K)"><span>🔎 Buscar</span><kbd>Ctrl K</kbd></button>
+        <button class="btn btn-sm" id="btnTheme" type="button" aria-label="Cambiar tema">◐ Auto</button>
+        <button class="btn btn-sm" id="btnMotion" type="button" aria-label="Nivel de movimiento">✦ Movimiento</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- 1. PORTADA: tu nombre y titular se cambian acá. -->
+    <section id="inicio" class="block hero" aria-labelledby="titulo-hero">
+      <div class="container">
+        <div class="glass hero-card">
+          <div class="radar" aria-hidden="true">
+            <svg viewBox="0 0 300 300" width="300" height="300" focusable="false">
+              <defs>
+                <radialGradient id="rdOrb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0fa596" stop-opacity=".28"/><stop offset=".65" stop-color="#0fa596" stop-opacity="0"/></radialGradient>
+                <linearGradient id="rdRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0fa596" stop-opacity=".8"/><stop offset="1" stop-color="#6366f1" stop-opacity=".4"/></linearGradient>
+                <linearGradient id="rdSweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0fa596" stop-opacity="0"/><stop offset="1" stop-color="#0fa596" stop-opacity=".9"/></linearGradient>
+                <linearGradient id="rdShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0fa596"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+              </defs>
+              <circle cx="150" cy="150" r="146" fill="url(#rdOrb)"/>
+              <polygon class="rd-hexw" points="150,52 235,101 235,199 150,248 65,199 65,101"/>
+              <g class="rd-rings" fill="none" stroke="url(#rdRing)"><circle cx="150" cy="150" r="42"/><circle cx="150" cy="150" r="78"/><circle cx="150" cy="150" r="114"/><circle cx="150" cy="150" r="146"/></g>
+              <g class="rd-axes"><line x1="150" y1="6" x2="150" y2="294"/><line x1="6" y1="150" x2="294" y2="150"/></g>
+              <g class="rd-links"><line x1="239.3" y1="182.5" x2="165.5" y2="208.0"/><line x1="65.7" y1="220.7" x2="74.8" y2="122.6"/><line x1="74.8" y1="122.6" x2="195.0" y2="96.4"/><line x1="119.5" y1="36.0" x2="195.0" y2="96.4"/></g>
+              <g class="rd-sweep"><path d="M150 150 L290 150 A140 140 0 0 0 263.3 67.7 Z" fill="url(#rdSweep)" opacity=".42"/><line x1="150" y1="150" x2="290" y2="150"/></g>
+              <g transform="translate(239.3 182.5)"><g class="rd-n rd-d1 rd-threat"><circle class="rd-halo" r="3"/><circle r="2.8"/></g></g><g transform="translate(165.5 208.0)"><g class="rd-n rd-d3"><circle class="rd-halo" r="3"/><circle r="2.6"/></g></g><g transform="translate(65.7 220.7)"><g class="rd-n rd-d6"><circle class="rd-halo" r="3"/><circle r="2.6"/></g></g><g transform="translate(74.8 122.6)"><g class="rd-n rd-d9"><circle class="rd-halo" r="3"/><circle r="2.6"/></g></g><g transform="translate(119.5 36.0)"><g class="rd-n rd-d11"><circle class="rd-halo" r="3"/><circle r="2.6"/></g></g><g transform="translate(195.0 96.4)"><g class="rd-n rd-d14"><circle class="rd-halo" r="3"/><circle r="2.6"/></g></g>
+              <g transform="translate(150 150) scale(.62) translate(-20 -20)"><path d="M20 3 34 8.5V19c0 8.4-5.8 15.4-14 18-8.2-2.6-14-9.6-14-18V8.5Z" fill="url(#rdShield)"/><path d="M13 20.5l4.5 4.5 9.5-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+            </svg>
+            <p class="rd-lbl rd-l1"><b>◇ SIEM</b>Wazuh · Elastic</p>
+            <p class="rd-lbl rd-l2"><b>12</b>Técnicas ATT&amp;CK</p>
+            <p class="rd-lbl rd-l3"><b>◇ IoC · 37</b>SOC Incident Analyzer</p>
+            <p class="rd-lbl rd-l4"><b>▲ ALERTA</b>Amenaza detectada</p>
+          </div>
+          <p class="status"><i aria-hidden="true"></i>Status: Online</p>
+          <h1 id="titulo-hero"><span class="grad">Braian Fernandez</span></h1>
+          <p class="role">Detección de amenazas y respuesta a incidentes</p>
+          <p class="lead">
+            Armo laboratorios de detección y respuesta a incidentes, y los documento en GitHub:
+            reglas de detección en Wazuh, investigación de ataques con Elastic Stack y Sysmon,
+            y automatización con n8n y Python. Tengo el Google Cybersecurity Certificate.
+          </p>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
+            <a class="btn" href="escritorio.html">🖥 Escritorio 3D</a>
+            <a class="btn" href="https://github.com/braianffernandez096-bripto" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+            <a class="btn" href="https://www.linkedin.com/in/braian-fernandez96/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+          </div>
+
+          <!-- Cifras tomadas de los repositorios: no inventes números que no puedas respaldar. -->
+          <div class="stats" aria-label="Cifras de los laboratorios">
+            <div class="stat"><b data-count="5">5</b><span>proyectos documentados en GitHub</span></div>
+            <div class="stat"><b data-count="12">12</b><span>técnicas MITRE ATT&amp;CK mapeadas en el Threat Hunting Lab</span></div>
+            <div class="stat"><b data-count="9">9</b><span>validadas de punta a punta con telemetría real</span></div>
+            <div class="stat"><b data-count="1">1</b><span>certificación obtenida: Google Cybersecurity</span></div>
+          </div>
+
+          <!-- Elemento destacado: la cadena de ataque de mi SOC Full Attack Chain Lab (se genera con js/script.js) -->
+          <figure class="glass chain-figure">
+            <div class="chain-head">
+              <span class="kick">Cadena de ataque · SOC Full Attack Chain Lab</span>
+              <span class="grow"></span>
+              <button class="btn btn-sm btn-primary" id="btnChain" type="button" aria-pressed="false">▶ Reproducir ataque</button>
+            </div>
+            <ol class="chain" id="chain" aria-label="Fases de la cadena de ataque"></ol>
+            <div class="chain-bar" aria-hidden="true"><span id="chainBar"></span></div>
+            <div class="sim-wrap">
+              <div class="sim" id="chainSim" aria-hidden="true">
+                <div class="sim-map">
+                  <div class="sn sn-atk" id="snAtk">
+                    <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>
+                    <b>Kali Linux</b><small>Atacante</small><em class="sn-tag" id="tagAtk"></em>
+                  </div>
+                  <div class="sl" id="slA"><span class="sl-lbl" id="lblA"></span></div>
+                  <div class="sn sn-win" id="snWin">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg>
+                    <b>Windows 10</b><small>Sysmon + Winlogbeat</small><em class="sn-tag" id="tagWin"></em>
+                  </div>
+                  <div class="sl" id="slB"><span class="sl-lbl">Winlogbeat</span></div>
+                  <div class="sn sn-siem" id="snSiem">
+                    <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/><path d="M8 6.5h.01M8 17.5h.01"/></svg>
+                    <b>Ubuntu · Elastic</b><small>Elasticsearch + Kibana</small><em class="sn-tag" id="tagSiem"></em>
+                  </div>
+                </div>
+                <div class="sim-log">
+                  <div class="sim-log-h"><span id="simHead">Elegí una fase o presioná Reproducir ataque</span><code class="ev" id="simTech"></code></div>
+                  <ul id="simRows"></ul>
+                </div>
+              </div>
+              <p class="sim-note">Escena ilustrativa de lo que muestra cada fase. Las cantidades y el orden de los eventos son de ejemplo, no los registros reales del laboratorio.</p>
+            </div>
+            <div class="chain-cap" id="chainCap" aria-live="polite"></div>
+            <figcaption>
+              Cadena de ataque que reconstruí en mi SOC Full Attack Chain Lab, con la evidencia que la respalda en cada fase.
+            </figcaption>
+            <noscript>
+              <ol>
+                <li>Fuerza bruta: Event ID 4625</li><li>Autenticación exitosa: Event ID 4624</li><li>Escalación de privilegios: Event ID 4672</li>
+                <li>Persistencia: Event ID 4720 / 4732</li><li>Movimiento lateral: SMB, TCP/445</li><li>Ejecución remota: Event ID 4688 / 7045</li>
+              </ol>
+            </noscript>
+          </figure>
+
+          <dl class="quick">
+            <div><dt>Enfoque</dt><dd>SOC, detección de amenazas, threat hunting y respuesta a incidentes</dd></div>
+            <div><dt>Herramientas principales</dt><dd>Wazuh, Elastic Stack, Sysmon, Wireshark, Suricata, n8n, Python</dd></div>
+            <div><dt>Certificación</dt><dd>Google Cybersecurity Certificate</dd></div>
+            <div><dt>Evidencia</dt><dd>5 proyectos personales documentados en GitHub</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SOBRE MÍ -->
+    <section id="sobre-mi" class="block" aria-labelledby="titulo-sobre-mi">
+      <div class="container narrow reveal">
+        <p class="kick">Perfil</p>
+        <h2 id="titulo-sobre-mi">Sobre mí</h2>
+        <div class="glass about">
+          <p>
+            Estoy dando mis primeros pasos profesionales en ciberseguridad, con foco en operaciones de
+            seguridad: detección de amenazas, threat hunting y respuesta a incidentes. Aprendo armando
+            laboratorios propios donde simulo ataques, escribo reglas de detección y documento qué se
+            detectó, qué no y por qué.
+          </p>
+          <p>
+            Trabajé en atención al cliente entre diciembre de 2022 y junio de 2026. Resolver consultas,
+            registrar cada caso con precisión y cumplir métricas me dejó hábitos que hoy uso al
+            documentar incidentes: claridad, trazabilidad y trabajo en equipo.
+          </p>
+          <p>
+            Hablo español (nativo) e inglés (nivel A2).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLUJO SOC -->
+    <section id="flujo" class="block" aria-labelledby="titulo-flujo">
+      <div class="container reveal">
+        <p class="kick">Método</p>
+        <h2 id="titulo-flujo">Cómo trabajo un incidente</h2>
+        <p class="section-intro">El recorrido que sigo en mis laboratorios, de los logs a la respuesta. Pasá el mouse (o tocá) cada paso para ver qué hago y en qué proyecto lo practiqué.</p>
+        <div class="flow" id="flow">
+          <div class="fl-step">
+            <button type="button" class="fl-node" aria-describedby="fl-tip01"><small>.01</small><b>Recolección</b><span>Logs y telemetría</span></button>
+            <div class="fl-tip" id="fl-tip01" role="note"><b>Recolección</b><p>Eventos de Windows, Sysmon y Linux que llegan al SIEM de mis laboratorios.</p><em>Wazuh · Elastic</em><a href="#threat-hunting">Ver Threat Hunting Lab →</a></div>
+          </div>
+          <div class="fl-link" aria-hidden="true"><i></i></div>
+          <div class="fl-step">
+            <button type="button" class="fl-node" aria-describedby="fl-tip02"><small>.02</small><b>Detección</b><span>Reglas y MITRE ATT&CK</span></button>
+            <div class="fl-tip" id="fl-tip02" role="note"><b>Detección</b><p>Reglas propias mapeadas a técnicas de ATT&CK para detectar lo que importa y documentar lo que no se detectó.</p><em>Threat Hunting & Detection Lab</em><a href="#threat-hunting">Ver proyecto →</a></div>
+          </div>
+          <div class="fl-link" aria-hidden="true"><i></i></div>
+          <div class="fl-step">
+            <button type="button" class="fl-node" aria-describedby="fl-tip03"><small>.03</small><b>Correlación</b><span>Unir eventos sueltos</span></button>
+            <div class="fl-tip" id="fl-tip03" role="note"><b>Correlación</b><p>Se relacionan eventos de distintas fuentes para reconstruir la historia del incidente y no mirar alertas aisladas.</p><em>SOC Incident Analyzer</em><a href="#soc-incident-analyzer">Ver proyecto →</a></div>
+          </div>
+          <div class="fl-link" aria-hidden="true"><i></i></div>
+          <div class="fl-step fl-threat">
+            <button type="button" class="fl-node" aria-describedby="fl-tip04"><small>.04</small><b>Alerta</b><span>Amenaza detectada</span></button>
+            <div class="fl-tip" id="fl-tip04" role="note"><b>Alerta</b><p>Se prioriza, se confirma si es real y se documenta la evidencia que la respalda.</p><em>SOC Full Attack Chain Lab</em><a href="#soc-attack-chain">Ver proyecto →</a></div>
+          </div>
+          <div class="fl-link" aria-hidden="true"><i></i></div>
+          <div class="fl-step">
+            <button type="button" class="fl-node" aria-describedby="fl-tip05"><small>.05</small><b>Respuesta</b><span>Contener y documentar</span></button>
+            <div class="fl-tip" id="fl-tip05" role="note"><b>Respuesta</b><p>Contención, erradicación y reporte del incidente, con lo aprendido para mejorar la detección.</p><em>Ransomware Simulation & IR Lab</em><a href="#ransomware-ir">Ver proyecto →</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROYECTOS
+         Para AGREGAR uno: copiá un bloque <article class="glass project reveal" ...> completo, pegalo debajo,
+         cambiá id, textos, enlaces y data-areas (deteccion, respuesta, iam, automatizacion). -->
+    <section id="proyectos" class="block" aria-labelledby="titulo-proyectos">
+      <div class="container">
+        <p class="kick">Evidencia</p>
+        <h2 id="titulo-proyectos">Proyectos</h2>
+        <p class="section-intro">
+          Cinco proyectos personales publicados en GitHub con su documentación; el más reciente es el SOC Incident Analyzer. Cada uno tiene un
+          resumen y un detalle que se abre con el botón "Ver detalle". Las capturas, reglas y reportes
+          están en el repositorio de cada proyecto.
+        </p>
+
+        <!-- ================= PROYECTO 1: THREAT HUNTING ================= -->
+        <article class="glass project reveal" id="threat-hunting" data-project data-areas="deteccion automatizacion" aria-labelledby="p1-titulo">
+          <header class="project-head">
+            <h3 id="p1-titulo">Threat Hunting &amp; Detection Lab</h3>
+            <p class="meta">
+              <span class="badge badge-main">Proyecto principal</span>
+              <span class="badge">Laboratorio personal</span>
+              <span class="domain">Threat hunting, ingeniería de detección y automatización</span>
+            </p>
+          </header>
+          <p class="summary">
+            Simulé técnicas de ataque contra un endpoint Windows en un entorno corporativo simulado,
+            escribí reglas de detección en Wazuh, sumé detección de red con Suricata y automaticé el
+            enriquecimiento y la notificación de alertas con n8n y Telegram.
+          </p>
+          <ul class="tags" aria-label="Tecnologías">
+            <li>Wazuh</li><li>Sysmon</li><li>Suricata</li><li>n8n</li><li>Telegram</li><li>Python</li><li>SQLite</li>
+            <li>VirusTotal API</li><li>Kali Linux</li><li>Impacket</li><li>Atomic Red Team</li><li>MITRE ATT&amp;CK</li>
+          </ul>
+          <div class="actions">
+            <button type="button" class="btn btn-primary toggle" data-toggle aria-expanded="false" aria-controls="p1-detalle">Ver detalle</button>
+            <a class="btn btn-secondary" href="https://github.com/braianffernandez096-bripto/Threat-Hunting-Detection-Lab" target="_blank" rel="noopener noreferrer">Ver en GitHub<span class="visually-hidden"> (Threat Hunting &amp; Detection Lab, se abre en una pestaña nueva)</span></a>
+          </div>
+
+          <div class="detail" id="p1-detalle" data-detail>
+            <section>
+              <h4>Desafío</h4>
+              <div>
+                <p>Detectar técnicas reales de ataque sobre un endpoint Windows, incluidas las que el SIEM no cubre de forma nativa, y documentar el razonamiento: qué se detectó, qué fue ruido, qué falló y cómo se ajustó la detección.</p>
+              </div>
+            </section>
+            <section>
+              <h4>Entorno</h4>
+              <div>
+                <p>Red interna aislada con tres máquinas virtuales: Windows 10 como endpoint (Sysmon, Winlogbeat y agente de Wazuh), Kali Linux como atacante y Ubuntu como núcleo de análisis, con Wazuh en Docker, Suricata (NIDS) y n8n.</p>
+              </div>
+            </section>
+            <section>
+              <h4>Qué construí</h4>
+              <div>
+                <ul>
+                  <li>12 reglas de detección propias en Wazuh (XML) para técnicas sin cobertura nativa, como Rundll32, Regsvr32, tareas programadas, DLL side-loading, WMI remoto y BITSAdmin, validadas contra telemetría real y no con JSON sintético.</li>
+                  <li>Reglas de reducción de ruido para falsos positivos conocidos, entre ellos uno de una regla nativa (61640, mapeada a Process Injection) que resultó ser actividad legítima de COM en Windows.</li>
+                  <li>Suricata como NIDS, con 5 reglas de red probadas con tráfico real (User-Agent de PowerShell, solicitud de <code>.sct</code>, descarga de <code>.exe</code>, descarga desde <code>raw.githubusercontent.com</code> y paquetes ICMP de tamaño inusual), integrado con Wazuh por el agente nativo (<code>eve.json</code>) para ver las alertas de red y de host en el mismo panel.</li>
+                  <li>Un script en Python que enriquece alertas críticas con VirusTotal, migrado a un workflow de n8n de 12 nodos que corre cada 5 minutos, evita duplicados y guarda el historial en una base SQLite, y avisa por Telegram con el resumen de VirusTotal.</li>
+                </ul>
+              </div>
+            </section>
+            <section>
+              <h4>Qué probé</h4>
+              <div>
+                <ul>
+                  <li>Técnicas LOLBin en el endpoint con Atomic Red Team: PowerShell codificado, CertUtil, Rundll32, Regsvr32, tareas programadas, DLL side-loading y Mshta.</li>
+                  <li>Movimiento lateral desde Kali con Impacket: PsExec (<code class="ev">T1569.002</code>) y WMI remoto (<code class="ev">T1047</code>).</li>
+                  <li>Credential Access: BITSAdmin (<code class="ev">T1197</code>), acceso a LSASS (<code class="ev">T1003.001</code>) e indicadores de Mimikatz (<code class="ev">T1003</code>).</li>
+                </ul>
+              </div>
+            </section>
+            <section>
+              <h4>Conceptos de seguridad</h4>
+              <div>
+                <ul>
+                  <li>Detección por comportamiento frente a reputación por hash: los binarios LOLBin dieron 0 detecciones en VirusTotal porque son archivos legítimos de Microsoft.</li>
+                  <li>Prevención y detección son capas distintas: Windows Defender bloqueó PsExec y aun así Wazuh lo detectó; WMI no activó el antivirus y solo se vio por comportamiento.</li>
+                  <li>Detección en host y en red como capas complementarias, ajuste de falsos positivos y automatización del triage de alertas.</li>
+                </ul>
+              </div>
+            </section>
+            <section>
+              <h4>Resultado</h4>
+              <div>
+                <ul>
+                  <li>12 técnicas de MITRE ATT&amp;CK mapeadas, 9 de ellas validadas de punta a punta con telemetría real, y 12 reglas de Wazuh y 5 de Suricata validadas contra tráfico real.</li>
+                  <li>Al validar las reglas encontré dos que nunca disparaban (Rundll32 y BITSAdmin): apuntaban a un grupo nativo que no aplicaba a ese tráfico. Las corregí con el grupo base de eventos de proceso de Sysmon.</li>
+                  <li>Una regla de Suricata generaba falsos positivos con el tráfico de Windows Update; la ajusté con una condición negativa y comprobé que seguía detectando descargas reales.</li>
+                  <li>Mshta quedó con telemetría parcial por un bug documentado del agente de Wazuh en Windows. En LSASS y Mimikatz, Defender bloqueó el ataque antes de que Sysmon generara eventos: esas reglas quedaron diseñadas pero sin validar con eventos reales, y el repositorio lo declara.</li>
+                  <li>El pipeline de n8n procesó 17 alertas de la sesión y, ante una alerta nueva de BITSAdmin, recorrió el flujo completo hasta Telegram sin intervención manual.</li>
+                </ul>
+              </div>
+            </section>
+            <section>
+              <h4>Qué aprendí</h4>
+              <div>
+                <ul>
+                  <li>Un SIEM puede quedar ciego si el antivirus bloquea el ataque antes de que exista telemetría. Documentar ese punto ciego vale más que marcar la técnica como "detectada".</li>
+                  <li>El agente de Wazuh no lee Sysmon por defecto: hay que configurar los canales a mano.</li>
+                  <li>Un código de error específico acota el diagnóstico: un 404 mostró que el puerto expuesto era el del Dashboard de Wazuh y no el del Indexer.</li>
+                  <li><code>wazuh-logtest</code> no activa la cadena de decoders de Sysmon con JSON sintético: para esas reglas, la única validación confiable es telemetría real.</li>
+                  <li>Suricata no cargaba ninguna regla por una entrada inexistente en <code>rule-files</code> y no lo avisaba. Lo encontré cargando solo mi archivo con <code>-S</code>.</li>
+                </ul>
+              </div>
+            </section>
+            <section>
+              <h4>Habilidades demostradas</h4>
+              <div>
+                <ul class="tags">
+                  <li>Ingeniería de detección</li><li>Threat hunting</li><li>Reglas custom de Wazuh</li><li>Mapeo a MITRE ATT&amp;CK</li><li>Automatización de respuesta</li><li>Triage de alertas</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </article>
+
+        <!-- ================= PROYECTO 2: SOC FULL ATTACK CHAIN ================= -->
+        <article class="glass project reveal" id="soc-attack-chain" data-project data-areas="deteccion respuesta" aria-labelledby="p2-titulo">
+          <header class="project-head">
+            <h3 id="p2-titulo">SOC Full Attack Chain Lab</h3>
+            <p class="meta">
+              <span class="badge">Laboratorio personal</span>
+              <span class="domain">SOC, SIEM e investigación de incidentes</span>
+            </p>
+          </header>
+          <p class="summary">
+            Investigué una cadena de ataque completa en un laboratorio de tres máquinas virtuales,
+            reconstruyendo cada fase al correlacionar eventos de Windows, Sysmon y capturas de Wireshark
+            en Elastic Stack.
+          </p>
+          <ul class="tags" aria-label="Tecnologías">
+            <li>Elastic Stack</li><li>Kibana</li><li>KQL</li><li>Sysmon</li><li>Winlogbeat</li><li>Wireshark</li><li>MITRE ATT&amp;CK</li><li>Kali Linux</li>
+          </ul>
+          <div class="actions">
+            <button type="button" class="btn btn-primary toggle" data-toggle aria-expanded="false" aria-controls="p2-detalle">Ver detalle</button>
+            <a class="btn btn-secondary" href="https://github.com/braianffernandez096-bripto/SOC-Full-Attack-Chain-LAB" target="_blank" rel="noopener noreferrer">Ver en GitHub<span class="visually-hidden"> (SOC Full Attack Chain Lab, se abre en una pestaña nueva)</span></a>
+          </div>
+
+          <div class="detail" id="p2-detalle" data-detail>
+            <section>
+              <h4>Desafío</h4>
+              <div>
+                <p>Reconstruir un ataque desde la perspectiva de un SOC, correlacionando varias fuentes de evidencia en lugar de apoyarse en una sola alerta aislada.</p>
+              </div>
+            </section>
+            <section>
+              <h4>Entorno</h4>
+              <div>
+                <p>Kali Linux como atacante (simulaciones SMB, PowerShell y HTTP), Windows 10 como víctima con Sysmon y Winlogbeat, y Ubuntu Server con Elasticsearch y Kibana como plataforma SIEM.</p>
+              </div>
+            </section>
+            <section>
+              <h4>Qué construí</h4>
+              <div>
+                <ul>
+                  <li>El flujo de recolección: eventos de Windows y Sysmon enviados con Winlogbeat a Elasticsearch y analizados en Kibana.</li>
+                  <li>Consultas KQL usadas durante la investigación.</li>
+                  <li>Un Full Incident Report con timeline, evidencia correlacionada y evaluación de impacto.</li>
+                </ul>
+              </div>
+            </section>
+            <section>
+              <h4>Qué probé</h4>
+              <div>
+                <p>Una cadena completa contra el endpoint Windows, con la evidencia específica de cada fase:</p>
+                <ul>
+                  <li>Fuerza bruta: <code class="ev">Event ID 4625</code></li>
+                  <li>Autenticación exitosa con credenciales obtenidas: <code class="ev">4624</code></li>
+                  <li>Escalación de privilegios: <code class="ev">4672</code></li>
+                  <li>Persistencia con una cuenta local de administrador: <code class="ev">4720 / 4732</code></li>
+                  <li>Movimiento lateral por SMB: <code class="ev">TCP/445</code>, validado con Wireshark</li>
+                  <li>Ejecución remota: <code class="ev">4688 / 7045</code></li>
+                </ul>
+              </div>
+            </section>
+            <section>
+              <h4>Conceptos de seguridad</h4>
+              <div>
+                <p>Correlación de eventos entre fuentes, análisis de autenticación, telemetría de endpoint y de red, identificación de IoCs y mapeo a MITRE ATT&amp;CK: <code class="ev">T1110</code>, <code class="ev">T1078</code>, <code class="ev">T1136</code>, <code class="ev">T1021.002</code> y <code class="ev">T1059</code>.</p>
+              </div>
+            </section>
+            <section>
+              <h4>Resultado</h4>
+              <div>
+                <p>Cadena de ataque reconstruida de principio a fin, con el impacto evaluado: acceso no autorizado, escalación de privilegios, persistencia, movimiento lateral y ejecución de comandos. Todo quedó documentado en el Full Incident Report del repositorio.</p>
+              </div>
+            </section>
+            <section>
+              <h4>Qué aprendí</h4>
+              <div>
+                <ul>
+                  <li>Correlacionar eventos de Windows con Sysmon da más visibilidad que mirar eventos aislados.</li>
+                  <li>La evidencia de red capturada con Wireshark complementa la del endpoint y ayuda a validar el comportamiento del atacante.</li>
+                  <li>Mapear lo observado a MITRE ATT&amp;CK y armar un timeline estructurado mejora la documentación del incidente.</li>
+                </ul>
+              </div>
+            </section>
+            <section>
+              <h4>Habilidades demostradas</h4>
+              <div>
+                <ul class="tags">
+                  <li>Monitoreo de seguridad</li><li>Correlación de eventos</li><li>Investigación de incidentes</li><li>Análisis de tráfico de red</li><li>Identificación de IoCs</li><li>Documentación de incidentes</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </article>
+
+        <!-- ================= PROYECTO 3: RANSOMWARE ================= -->
+        <article class="glass project reveal" id="ransomware-ir" data-project data-areas="respuesta deteccion" aria-labelledby="p3-titulo">
+          <header class="project-head">
+            <h3 id="p3-titulo">Ransomware Simulation &amp; Incident Response Lab</h3>
+            <p class="meta">
+              <span class="badge">Laboratorio personal</span>
+              <span class="domain">Detección y respuesta a incidentes</span>
+            </p>
+          </header>
+          <p class="summary">
+            Simulación educativa de un ataque de ransomware sobre un endpoint Windows aislado, con
+            detección en Wazuh mediante reglas propias, un plan de respuesta por etapas, recuperación
+            de los archivos y reporte del incidente.
+          </p>
+          <ul class="tags" aria-label="Tecnologías">
+            <li>Wazuh</li><li>Sysmon</li><li>Python</li><li>Atomic Red Team</li><li>MITRE ATT&amp;CK</li><li>ISO/IEC 27001:2022</li><li>Docker</li>
+          </ul>
+          <div class="actions">
+            <button type="button" class="btn btn-primary toggle" data-toggle aria-expanded="false" aria-controls="p3-detalle">Ver detalle</button>
+            <a class="btn btn-secondary" href="https://github.com/braianffernandez096-bripto/Ransomware-Simulation-Incident-Response-Lab" target="_blank" rel="noopener noreferrer">Ver en GitHub<span class="visually-hidden"> (Ransomware Simulation &amp; Incident Response Lab, se abre en una pestaña nueva)</span></a>
+          </div>
+
+          <div class="detail" id="p3-detalle" data-detail>
+            <section>
+              <h4>Desafío</h4>
+              <div>
+                <p>Cubrir el ciclo completo de un ataque de ransomware (preparación, cifrado, detección, respuesta y recuperación) y descubrir qué ve realmente el SIEM con la configuración por defecto.</p>
+              </div>
+            </section>
+            <section>
+              <h4>Entorno</h4>
+              <div>
+                <p>Red interna aislada con un Windows 10 Pro como víctima (Sysmon, agente de Wazuh y Python) y un Ubuntu 22.04 con el stack de Wazuh en Docker (Manager, Indexer y Dashboard). Es un proyecto educativo y no tuvo acceso a ninguna red de producción.</p>
+              </div>
+            </section>
+            <section>
+              <h4>Qué construí</h4>
+              <div>
+                <ul>
+                  <li>Un script en Python que cifra archivos de prueba con Fernet (librería cryptography), les agrega la extensión .locked y deja una nota de rescate simulada, más su script de descifrado.</li>
+                  <li>Dos reglas custom en Wazuh: <code class="ev">100200</code> detecta la creación de archivos .locked (Sysmon EID 11) y <code class="ev">100210</code> detecta la eliminación de los originales por python.exe (Sysmon EID 23).</li>
+                  <li>Ajustes en la configuración de Sysmon: el EID 23 estaba comentado en la configuración base y hubo que habilitarlo.</li>
+                  <li>Un plan de respuesta por etapas, alineado a ISO/IEC 27001:2022: identificación y contención, análisis y alcance, erradicación, recuperación y lecciones aprendidas.</li>
+                </ul>
+              </div>
+            </section>
+            <section>
+              <h4>Qué probé</h4>
+              <div>
+                <ul>
+                  <li>Detención de un servicio (<code class="ev">T1489</code>) y eliminación de shadow copies y del catálogo de backup (<code class="ev">T1490</code>), con Atomic Red Team.</li>
+                  <li>Cifrado de archivos en tres carpetas de prueba (Finanzas, RRHH y Proyectos), técnica <code class="ev">T1486</code>.</li>
+                </ul>
+              </div>
+            </section>
+            <section>
+              <h4>Conceptos de seguridad</h4>
+              <div>
+                <p>Cadena de ataque de ransomware, ingeniería de detección con telemetría de Sysmon, cobertura de detección y sus gaps, ciclo de respuesta a incidentes y recuperación, y documentación ejecutiva de un incidente con IoCs.</p>
+              </div>
+            </section>
+            <section>
+              <h4>Resultado</h4>
+              <div>
+                <ul>
+                  <li>13 alertas en Wazuh (6 por archivos .locked creados y 7 por originales eliminados), generadas en menos de un segundo de cifrado.</li>
+                  <li>6 archivos cifrados y luego restaurados con el script de descifrado.</li>
+                  <li>Reporte del incidente con timeline, IoCs, impacto y recomendaciones.</li>
+                  <li>4 gaps de cobertura reales identificados: el evento 7036 del canal System no llegaba a Wazuh, T1489 y T1490 solo disparaban reglas genéricas de shell, el EID 23 estaba deshabilitado y python.exe quedaba fuera del monitoreo de Sysmon.</li>
+                </ul>
+              </div>
+            </section>
+            <section>
+              <h4>Qué aprendí</h4>
+              <div>
+                <ul>
+                  <li>Que el SIEM dispare una alerta no significa que identifique la táctica: T1489 y T1490 se vieron como "shell sospechoso" y no como destrucción de recuperación.</li>
+                  <li>La cobertura depende de la telemetría configurada: sin el canal y los eventos correctos, partes del ataque son invisibles.</li>
+                  <li>Los gaps encontrados se convierten en recomendaciones concretas: reglas específicas, backup offline y una regla de correlación temporal.</li>
+                </ul>
+              </div>
+            </section>
+            <section>
+              <h4>Habilidades demostradas</h4>
+              <div>
+                <ul class="tags">
+                  <li>Detección de ransomware</li><li>Respuesta a incidentes</li><li>Análisis de gaps de cobertura</li><li>Reglas custom de Wazuh</li><li>Reporte ejecutivo</li><li>Python</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </article>
+
+        <!-- ================= PROYECTO 4: IAM / ACTIVE DIRECTORY ================= -->
+        <article class="glass project reveal" id="iam-active-directory" data-project data-areas="iam" aria-labelledby="p4-titulo">
+          <header class="project-head">
+            <h3 id="p4-titulo">TechSolutions: Active Directory &amp; IAM Lab</h3>
+            <p class="meta">
+              <span class="badge">Laboratorio personal</span>
+              <span class="domain">IAM y administración de identidades</span>
+            </p>
+          </header>
+          <p class="summary">
+            Laboratorio empresarial sobre Windows Server 2022: dominio techsolutions.local, estructura
+            de unidades organizativas, control de acceso con el modelo AGDLP, políticas de grupo,
+            permisos NTFS y automatización con PowerShell.
+          </p>
+          <ul class="tags" aria-label="Tecnologías">
+            <li>Windows Server 2022</li><li>Active Directory (AD DS)</li><li>DNS</li><li>AGDLP</li><li>GPO</li><li>NTFS</li><li>PowerShell</li>
+          </ul>
+          <div class="actions">
+            <button type="button" class="btn btn-primary toggle" data-toggle aria-expanded="false" aria-controls="p4-detalle">Ver detalle</button>
+            <a class="btn btn-secondary" href="https://github.com/braianffernandez096-bripto/TechSolutions-AD-IAM-Lab" target="_blank" rel="noopener noreferrer">Ver en GitHub<span class="visually-hidden"> (TechSolutions AD &amp; IAM Lab, se abre en una pestaña nueva)</span></a>
+          </div>
+
+          <div class="detail" id="p4-detalle" data-detail>
+            <section>
+              <h4>Desafío</h4>
+              <div>
+                <p>Simular un entorno corporativo donde se gestionan identidades, accesos, grupos, equipos, políticas de seguridad, recursos compartidos y el ciclo de vida completo de los usuarios.</p>
+              </div>
+            </section>
+            <section>
+              <h4>Entorno</h4>
+              <div>
+                <p>Entorno virtualizado con un dominio de Windows Server 2022 (techsolutions.local) con AD DS y DNS, y equipos Windows unidos al dominio.</p>
+              </div>
+            </section>
+            <section>
+              <h4>Qué construí</h4>
+              <div>
+                <ul>
+                  <li>Una estructura de unidades organizativas que representa las áreas de una empresa: Dirección, RRHH, Finanzas, IT, Ciberseguridad, Marketing, Ventas y Operaciones.</li>
+                  <li>Gestión del ciclo de vida de identidades: usuarios, grupos de seguridad y asignación de responsables (Manager).</li>
+                  <li>Un modelo de control de acceso basado en grupos con buenas prácticas de Microsoft (AGDLP), con grupos globales y grupos locales de dominio.</li>
+                  <li>Recursos compartidos con permisos NTFS y Group Policy Objects para aplicar políticas de seguridad de forma centralizada.</li>
+                  <li>Automatización de tareas administrativas con PowerShell.</li>
+                </ul>
+                <p>El repositorio también documenta, entre sus objetivos, la configuración de auditoría, los procesos de alta, transferencia y baja de usuarios, el reseteo de contraseñas y desbloqueo de cuentas, y la delegación administrativa para un equipo de Helpdesk.</p>
+              </div>
+            </section>
+            <section>
+              <h4>Qué probé</h4>
+              <div>
+                <p>Cada implementación se validó con pruebas y evidencias, que están documentadas en las carpetas del repositorio.</p>
+              </div>
+            </section>
+            <section>
+              <h4>Conceptos de seguridad</h4>
+              <div>
+                <p>Control de acceso basado en grupos con el modelo AGDLP, gestión del ciclo de vida de identidades, aplicación centralizada de políticas con GPO y auditoría de eventos de Active Directory.</p>
+              </div>
+            </section>
+            <section>
+              <h4>Resultado</h4>
+              <div>
+                <p>Laboratorio completado y documentado en diez carpetas numeradas, desde la infraestructura hasta la documentación y el service desk.</p>
+              </div>
+            </section>
+            <section>
+              <h4>Habilidades demostradas</h4>
+              <div>
+                <ul class="tags">
+                  <li>Administración de Active Directory</li><li>IAM</li><li>Control de acceso (AGDLP)</li><li>Group Policy</li><li>PowerShell</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </article>
+
+        <!-- ================= PROYECTO 5: SOC INCIDENT ANALYZER ================= -->
+        <article class="glass project reveal" id="soc-incident-analyzer" data-project data-areas="deteccion respuesta automatizacion" aria-labelledby="p5-titulo">
+          <header class="project-head">
+            <h3 id="p5-titulo">SOC Incident Analyzer</h3>
+            <p class="meta">
+              <span class="badge">Proyecto personal</span>
+              <span class="domain">Análisis de logs, correlación de incidentes y phishing</span>
+            </p>
+          </header>
+          <p class="summary">
+            Aplicación web que recibe el export de un SIEM (Excel, CSV, JSON o auth.log), detecta indicadores de
+            compromiso con un motor de reglas, correlaciona los eventos en incidentes, los clasifica por criticidad,
+            los mapea a MITRE ATT&amp;CK y genera el informe técnico en PDF o HTML. También analiza correos de phishing.
+            También recibe alertas de Wazuh en vivo y avisa por Telegram sin datos sensibles. La IA, que es opcional, solo redacta y asiste el triaje: no decide la criticidad.
+          </p>
+          <figure class="shot">
+            <img src="assets/soc-incident-analyzer-logs.webp" width="880" height="438" loading="lazy" decoding="async"
+                 alt="Demostración animada de SOC Incident Analyzer: recorrido por el panel, los incidentes, los hallazgos, los eventos, los indicadores de compromiso y el informe de un export de logs.">
+            <figcaption>Recorrido por el análisis de un export de logs: panel, incidentes, hallazgos, eventos, IoC e informe.</figcaption>
+          </figure>
+          <ul class="tags" aria-label="Tecnologías">
+            <li>Python 3.12</li><li>FastAPI</li><li>pandas</li><li>MITRE ATT&amp;CK</li><li>Reglas de detección</li><li>Sigma · SPL · KQL</li><li>Claude · OpenAI · Gemini · Ollama</li><li>ReportLab (PDF)</li><li>Informe HTML</li><li>Wazuh</li><li>Telegram</li><li>MISP · CISA KEV · EPSS</li><li>anime.js</li><li>Docker</li><li>pytest · Playwright</li><li>GitHub Actions</li>
+          </ul>
+          <div class="actions">
+            <button type="button" class="btn btn-primary toggle" data-toggle aria-expanded="false" aria-controls="p5-detalle">Ver detalle</button>
+            <a class="btn btn-secondary" href="https://github.com/braianffernandez096-bripto/soc-incident-analyzer" target="_blank" rel="noopener noreferrer">Ver en GitHub<span class="visually-hidden"> (SOC Incident Analyzer, se abre en una pestaña nueva)</span></a>
+          </div>
+
+          <div class="detail" id="p5-detalle" data-detail>
+            <section>
+              <h4>Desafío</h4>
+              <div>
+                <p>Un SIEM entrega miles de eventos y el analista tiene que decidir cuáles importan, cómo se relacionan y qué hacer primero. Quise convertir un export en incidentes ordenados por criticidad, cada uno con la evidencia que lo sustenta, sin montar un SIEM completo.</p>
+              </div>
+            </section>
+            <section class="wide">
+              <h4>Qué construí</h4>
+              <div>
+                <ul>
+                  <li>Un motor de reglas determinista para Windows (por Event ID) y para otras fuentes (SSH, web, DNS, nube): fuerza bruta y password spraying, movimiento lateral, escalamiento de privilegios, persistencia, LSASS, DCSync, Kerberoasting, exfiltración, evasión de defensas y ataques web.</li>
+                  <li>Correlación de hallazgos en incidentes por IP externa o cuenta de actor, y un plan de acción por hallazgo (investigar, contener, remediar). Cada hallazgo cita los Log_ID que lo sustentan.</li>
+                  <li>Mapeo a MITRE ATT&amp;CK con matriz por táctica y capa para ATT&amp;CK Navigator, y consultas para el SIEM (Splunk SPL, Sentinel KQL y reglas Sigma).</li>
+                  <li>Un análisis de correos de phishing: SPF, DKIM y DMARC, enlaces, homógrafos con desglose carácter por carácter, recorrido de los saltos <code>Received</code> y puntaje con los factores visibles. Además, evaluación de dominios con nota de A a F y generación de dominios parecidos (typosquatting).</li>
+                  <li>Reputación opcional de IP y dominios con VirusTotal y AbuseIPDB, solo con confirmación del usuario sobre qué se envía.</li>
+                  <li>Redacción opcional con IA (Claude, OpenAI, Gemini con la clave del usuario, o un modelo local con Ollama) y un verificador que descarta lo inventado. También un triaje asistido que recomienda escalar, probable falso positivo o falta información; la severidad la sigue fijando el motor. Sin clave ni Ollama, el informe se genera con plantillas.</li>
+                  <li>Integración con Wazuh en vivo (apagada por defecto): recibe las alertas, las analiza con el mismo motor y avisa por Telegram solo con el nivel, sin cuentas ni IP. Incluye un modo demo con una historia de ataque de ejemplo.</li>
+                  <li>Contexto de amenazas opcional, en solo lectura: prioriza CVE por explotación real (CISA KEV) y probabilidad (EPSS), consulta mi propio MISP y admite un feed JSON propio con vencimiento.</li>
+                  <li>Una confianza para cada hallazgo (Alta, Media o Baja) con lo que la sostiene y lo que la pone en duda. Es determinista, no usa IA y no cambia la criticidad: a igual criticidad, lo más seguro va primero.</li>
+                  <li>Una herramienta para medir falsos positivos con actividad legítima real: lee los eventos del Indexer de Wazuh, los analiza por el mismo camino que una alerta en vivo y da los hallazgos por cada 1.000 eventos.</li>
+                  <li>El informe técnico en PDF y en HTML: un solo archivo que se abre sin conexión, con gráficos, modo claro y oscuro y versión imprimible, tanto para logs como para phishing.</li>
+                  <li>Una interfaz web sin paso de compilación, con estilo de vidrio esmerilado y animaciones con anime.js que respetan la opción de reducir movimiento.</li>
+                </ul>
+                <figure class="shot">
+                  <img src="assets/soc-incident-analyzer-phishing.webp" width="880" height="438" loading="lazy" decoding="async"
+                       alt="Demostración animada del análisis de phishing: carga de correos de ejemplo, tabla de resultados, detalle de un correo con homógrafos y descarga del informe.">
+                  <figcaption>Análisis de phishing: carga, resultados, detalle con homógrafos e informe.</figcaption>
+                </figure>
+                <figure class="shot">
+                  <img src="assets/soc-incident-analyzer-informe.webp" width="880" height="438" loading="lazy" decoding="async"
+                       alt="Demostración animada del informe HTML del análisis de logs: descarga y recorrido por sus secciones.">
+                  <figcaption>Informe HTML del análisis de logs: descarga y recorrido por sus secciones.</figcaption>
+                </figure>
+              </div>
+            </section>
+            <section>
+              <h4>Qué probé y validé</h4>
+              <div>
+                <ul>
+                  <li>Con el Excel de ejemplo (715 eventos) obtuve 6 incidentes (4 críticos y 2 altos), 25 hallazgos y 37 indicadores de compromiso. Lo ejecuté yo y coincide con el informe del repositorio.</li>
+                  <li>El repositorio reporta más de 1.400 pruebas con 95 % de cobertura: unitarias, de integración (API con entradas hostiles, capa de IA con modelo simulado, inyección de prompts) y de extremo a extremo con un navegador real, además de casos de actividad normal que no deben alertar.</li>
+                  <li>Validé las reglas con datos públicos que no escribí yo: en un <code>auth.log</code> real de SSH detectó las 11 IP que hicieron fuerza bruta sin falsos positivos, con 107 ataques de Windows acertó la técnica correcta en 60 (antes de calibrar: 13) y, en el análisis de phishing, el 86,4 % de 12.864 correos reales quedó con criticidad Medio o más. La cobertura es limitada y los huecos están documentados en el repositorio.</li>
+                  <li>Medí el ruido con actividad legítima en mi laboratorio de Wazuh: 0 hallazgos en 5.800 eventos de un equipo encendido sin uso durante 24 horas y 0 en 728 eventos de una hora de uso normal. Con 30 minutos de tareas de administración legítimas dio 7 hallazgos, uno por tarea: un administrador y un atacante con su contraseña se ven igual, y el repositorio lo declara.</li>
+                  <li>Esa medición encontró errores que las pruebas no veían: el escapado de barras del agente de Wazuh dejaba ciega la regla de claves Run, y las comprobaciones del propio agente disparaban «comandos de reconocimiento». Los corregí y sumé pruebas con los eventos tal como los manda el agente.</li>
+                </ul>
+              </div>
+            </section>
+            <section>
+              <h4>Decisiones de diseño</h4>
+              <div>
+                <ul>
+                  <li>La criticidad la fija el motor de reglas, no la IA. Aunque un modelo obedeciera una instrucción escondida en un log, no podría cambiarla.</li>
+                  <li>Los datos del archivo se tratan como no confiables: se escapan antes de mostrarse y de entrar al PDF, el tipo de archivo se decide por su contenido y hay una CSP estricta.</li>
+                  <li>Sin telemetría: solo salen datos si el usuario activa la IA de Anthropic, la consulta DNS o la reputación, y la pantalla muestra qué se envía. Con Ollama local los datos no salen del equipo.</li>
+                  <li>Dependencias fijadas por hash, imagen de Docker sin privilegios y CI con pruebas, <code>bandit</code>, <code>pip-audit</code> y Trivy.</li>
+                </ul>
+              </div>
+            </section>
+            <section>
+              <h4>Cómo lo desarrollé</h4>
+              <div>
+                <p>Lo desarrollé con ayuda de un asistente de IA (Claude). Yo definí qué debía detectar y cómo, revisé cada cambio, probé la aplicación con logs propios y decidí qué entra en el repositorio; el asistente escribió gran parte del código y de las pruebas. Por eso las decisiones de seguridad están cubiertas por pruebas automáticas.</p>
+              </div>
+            </section>
+            <section>
+              <h4>Limitaciones</h4>
+              <div>
+                <p>El mapeo a MITRE ATT&amp;CK es orientativo: indica técnicas consistentes con la evidencia, no prueba su uso. La reputación de IP es opcional y no hay geolocalización propia. Las sesiones viven en memoria (máximo 10) y la app no tiene login por defecto: está pensada para usarse en local.</p>
+              </div>
+            </section>
+            <section>
+              <h4>Habilidades demostradas</h4>
+              <div>
+                <ul class="tags">
+                  <li>Análisis de logs</li><li>Correlación de incidentes</li><li>Reglas de detección</li><li>MITRE ATT&amp;CK</li><li>Análisis de phishing</li><li>Reporte técnico</li><li>Python</li><li>Pruebas automatizadas</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. HABILIDADES: solo herramientas y conceptos que aparecen en tu CV o en tus proyectos. Sin barras de porcentaje a propósito. -->
+    <section id="habilidades" class="block" aria-labelledby="titulo-habilidades">
+      <div class="container reveal">
+        <p class="kick">Stack</p>
+        <h2 id="titulo-habilidades">Habilidades</h2>
+        <p class="section-intro">Agrupadas por área. Cada una aparece en al menos uno de mis laboratorios.</p>
+
+        <div class="skills">
+          <div class="glass skill-group" data-skill-group>
+            <h3>Operaciones de seguridad</h3>
+            <ul class="tags">
+              <li>Detección de amenazas</li><li>Threat hunting</li><li>Ingeniería de detección</li><li>Correlación de eventos</li><li>Investigación de incidentes</li><li>Respuesta a incidentes</li><li>Documentación de incidentes</li>
+            </ul>
+          </div>
+          <div class="glass skill-group" data-skill-group>
+            <h3>SIEM y telemetría</h3>
+            <ul class="tags">
+              <li>Wazuh</li><li>Elastic Stack</li><li>Kibana</li><li>KQL</li><li>Sysmon</li><li>Winlogbeat</li><li>Windows Event Logs</li>
+            </ul>
+          </div>
+          <div class="glass skill-group" data-skill-group>
+            <h3>Seguridad de red</h3>
+            <ul class="tags">
+              <li>Wireshark</li><li>Suricata (NIDS)</li>
+            </ul>
+          </div>
+          <div class="glass skill-group" data-skill-group>
+            <h3>Frameworks y normas</h3>
+            <ul class="tags">
+              <li>MITRE ATT&amp;CK</li><li>ISO/IEC 27001:2022</li>
+            </ul>
+          </div>
+          <div class="glass skill-group" data-skill-group>
+            <h3>Identidad y acceso</h3>
+            <ul class="tags">
+              <li>Active Directory (AD DS)</li><li>AGDLP</li><li>GPO</li><li>Permisos NTFS</li><li>DNS</li>
+            </ul>
+          </div>
+          <div class="glass skill-group" data-skill-group>
+            <h3>Simulación de ataques (en laboratorio)</h3>
+            <ul class="tags">
+              <li>Kali Linux</li><li>Impacket</li><li>Atomic Red Team</li>
+            </ul>
+          </div>
+          <div class="glass skill-group" data-skill-group>
+            <h3>Automatización y scripting</h3>
+            <ul class="tags">
+              <li>Python</li><li>Bash</li><li>PowerShell</li><li>n8n</li><li>SQL / SQLite</li><li>API de VirusTotal</li><li>Bot de Telegram</li>
+            </ul>
+          </div>
+          <div class="glass skill-group" data-skill-group>
+            <h3>Sistemas y virtualización</h3>
+            <ul class="tags">
+              <li>Windows 10</li><li>Windows Server 2022</li><li>Linux (Ubuntu)</li><li>Docker</li><li>Máquinas virtuales</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FORMACIÓN: solo certificaciones obtenidas. Si empezás una nueva, creá un grupo "En curso". -->
+    <section id="formacion" class="block" aria-labelledby="titulo-formacion">
+      <div class="container reveal">
+        <p class="kick">Aprendizaje</p>
+        <h2 id="titulo-formacion">Formación y certificaciones</h2>
+
+        <div class="two-col">
+          <div class="glass">
+            <h3>Certificaciones</h3>
+            <ul class="entries">
+              <li>
+                <p class="entry-title">Google Cybersecurity Certificate</p>
+                <p class="entry-meta">Diciembre 2025 a febrero 2026</p>
+              </li>
+            </ul>
+          </div>
+          <div class="glass">
+            <h3>Formación complementaria</h3>
+            <ul class="entries">
+              <li>
+                <p class="entry-title">ISO 27001: Implementando Seguridad de la Información</p>
+                <p class="entry-meta">Curso en Udemy, diciembre 2025</p>
+              </li>
+              <li>
+                <p class="entry-title">TryHackMe</p>
+                <p class="entry-meta">Rutas de aprendizaje de ciberseguridad ofensiva y defensiva: Pre Security, Cyber Security 101 y SOC Level 1 (completadas y en curso)</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EXPERIENCIA: es atención al cliente, no ciberseguridad, y se presenta así. -->
+    <section id="experiencia" class="block" aria-labelledby="titulo-experiencia">
+      <div class="container narrow reveal">
+        <p class="kick">Trayectoria</p>
+        <h2 id="titulo-experiencia">Experiencia</h2>
+        <article class="glass job">
+          <h3>Representante de Atención al Cliente</h3>
+          <p class="entry-meta">Apex America, diciembre 2022 a junio 2026</p>
+          <p class="job-note">Experiencia no vinculada a ciberseguridad. Lo que traigo de ahí:</p>
+          <ul>
+            <li>Resolución de consultas, reclamos y solicitudes por canales telefónicos y digitales.</li>
+            <li>Registro preciso de cada interacción en un sistema CRM, con trazabilidad y seguimiento.</li>
+            <li>Comunicación clara y empática.</li>
+            <li>Cumplimiento sostenido de métricas de tiempo de atención, resolución en primer contacto y satisfacción del cliente.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. CONTACTO: el teléfono y la dirección NO se publican a propósito. -->
+    <section id="contacto" class="block" aria-labelledby="titulo-contacto">
+      <div class="container narrow reveal">
+        <p class="kick">Hablemos</p>
+        <h2 id="titulo-contacto">Contacto</h2>
+        <ul class="contact-list">
+          <li><span class="contact-label">Correo</span> <a href="mailto:braianffernandez096@gmail.com">braianffernandez096@gmail.com</a></li>
+          <li><span class="contact-label">LinkedIn</span> <a href="https://www.linkedin.com/in/braian-fernandez96/" target="_blank" rel="noopener noreferrer">linkedin.com/in/braian-fernandez96<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></li>
+          <li><span class="contact-label">GitHub</span> <a href="https://github.com/braianffernandez096-bripto" target="_blank" rel="noopener noreferrer">github.com/braianffernandez096-bripto<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></li>
+          <li><span class="contact-label">Ubicación</span> Córdoba, Argentina</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="matrix">
+        <canvas id="matrixCv" class="matrix-cv" aria-hidden="true"></canvas>
+        <canvas id="mxHot" class="matrix-cv mx-hot" aria-hidden="true"></canvas>
+        <canvas id="mxPulse" class="matrix-cv mx-pulse" aria-hidden="true"></canvas>
+      <figure class="pxmark" aria-label="Braian Fernandez">
+        <svg id="pxMark" class="pxmark-svg" role="img" aria-label="Braian Fernandez" focusable="false"></svg>
+      </figure>
+      </div>
+      <p>Portfolio estático en HTML, CSS y JavaScript, sin cookies ni rastreo. Todos los proyectos son personales y con fines educativos. Atajos: <kbd>Ctrl K</kbd> o <kbd>/</kbd> para buscar.</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="palette" hidden>
+    <div class="pal" role="dialog" aria-modal="true" aria-label="Buscar">
+      <input type="text" id="palIn" placeholder="Escribí una sección, un proyecto o una habilidad…" aria-controls="palList" autocomplete="off">
+      <ul id="palList" role="listbox"></ul>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden role="status"></div>
+</body>
+</html>
