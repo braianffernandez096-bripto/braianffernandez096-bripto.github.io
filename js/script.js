@@ -490,58 +490,8 @@
       doc.addEventListener("animationend", end);
       setTimeout(function () { end(); }, 2200);
     }
-    /* terminal animada: whoami, ls, ls -a, cd portafolio + contraseña, y luego entra al sitio */
-    var term = $("#term"), tout = $("#termOut"), running = false, timers = [];
-    var PACE = 1.5; /* 1 = velocidad original; mayor = más lento (1.5 = 50 % más lento) */
-    function later(fn, ms) { var t = setTimeout(function () { if (!done) fn(); }, ms * PACE); timers.push(t); }
-    function runTerm() {
-      if (running) return; running = true;
-      ov.classList.add("term-on");
-      setTimeout(function () { term.classList.add("show"); }, 30);
-      var PROMPT = "C:\\Users\\Braian>";
-      var cur = document.createElement("span"); cur.className = "term-cur";
-      var line = null, t = 250;
-      function put(text, cls) {
-        later(function () {
-          var d = document.createElement("div"); if (cls) d.className = cls; d.textContent = text;
-          tout.appendChild(d); tout.scrollTop = tout.scrollHeight;
-        }, t);
-      }
-      function newLine(prefix) {
-        later(function () {
-          line = document.createElement("div");
-          var p = document.createElement("span"); p.textContent = prefix;
-          line.appendChild(p); line.appendChild(cur); tout.appendChild(line); tout.scrollTop = tout.scrollHeight;
-        }, t);
-      }
-      function typeText(txt, speed) {
-        for (var i = 0; i < txt.length; i++) {
-          (function (ch) { later(function () { cur.insertAdjacentText("beforebegin", ch); }, t); })(txt.charAt(i));
-          t += speed;
-        }
-      }
-      function cmd(txt) { newLine(PROMPT); t += 350; typeText(txt, 55); t += 350; later(function () { cur.remove(); }, t); t += 10; }
-      put("Microsoft Windows [Versión 10.0.26300.9818]", ""); t += 40;
-      put("(c) Microsoft Corporation. Todos los derechos reservados.", ""); t += 40; put(" ", ""); t += 500;
-      cmd("whoami"); put("Braian Fernandez", ""); t += 300; put(" ", ""); t += 350;
-      cmd("ls");
-      function cols(a) { return a.map(function (s) { return s + new Array(Math.max(1, 16 - s.length)).join(" ") + " "; }).join("").replace(/\s+$/, ""); }
-      put(cols(["Descargas", "Documentos", "Escritorio", "Imágenes"]), ""); t += 30;
-      put(cols(["Música", "Videos"]), ""); t += 300; put(" ", ""); t += 350;
-      cmd("ls -a");
-      put(cols([".", "..", ".config", ".ssh"]), ""); t += 30;
-      put(cols(["certificaciones", "Descargas", "Documentos", "Escritorio"]), ""); t += 30;
-      put(cols(["Imágenes", "labs", "Música", "portafolio"]), ""); t += 30;
-      put(cols(["proyectos", "Videos"]), ""); t += 300; put(" ", ""); t += 450;
-      cmd("cd portafolio"); t += 200;
-      newLine("Contraseña: "); t += 500; typeText("***************", 85); t += 450; later(function () { cur.remove(); }, t); t += 10;
-      put("Cargando portafolio...", "dim"); t += 750;
-      later(enter, t);
-    }
-    function start() { if (osReduce || body.classList.contains("m-off")) enter(); else runTerm(); }
-    if (go) go.addEventListener("click", start);
-    if (term) term.addEventListener("click", enter);
-    document.addEventListener("keydown", function (e) { if (!done && (e.key === "Escape" || (running && e.key === "Enter"))) enter(); });
+    if (go) go.addEventListener("click", enter);
+    document.addEventListener("keydown", function (e) { if (!done && e.key === "Escape") enter(); });
   })();
 
   /* ---------- paleta de comandos ---------- */

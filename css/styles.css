@@ -529,24 +529,6 @@ body.m-off .chain button{transition:none}
 :root[data-theme="light"] .glass.g-tilt{background-image:radial-gradient(280px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.7),transparent 62%)}
 @media (prefers-color-scheme:light){:root[data-theme="auto"] .glass.g-tilt{background-image:radial-gradient(280px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.7),transparent 62%)}}
 
-/* ===== terminal de entrada (animación) ===== */
-.term{position:relative;top:calc(-1 * clamp(28px,9vh,90px));z-index:3;display:none;width:min(92vw,780px);height:min(62vh,430px);flex-direction:column;border-radius:10px;overflow:hidden;
-  background:#0c0c0c;border:1px solid rgba(143,247,234,.35);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 40px rgba(15,200,185,.25);cursor:default;
-  font-family:"Cascadia Mono","Cascadia Code",Consolas,"Lucida Console",ui-monospace,monospace;opacity:0;transform:translateY(14px) scale(.97);transition:opacity .45s ease,transform .45s ease}
-.intro.term-on .term{display:flex}
-.intro.term-on .term.show{opacity:1;transform:none}
-.intro.term-on .intro-btn{display:none}
-.term-bar{flex:none;display:flex;align-items:center;gap:10px;height:34px;padding:0 0 0 12px;background:#1f1f1f;color:#e6e6e6;font:500 12.5px/1 "Segoe UI",system-ui,sans-serif;user-select:none}
-.term-ico{width:14px;height:12px;border:1.5px solid #cfcfcf;border-radius:2px;position:relative}
-.term-ico::after{content:">_";position:absolute;inset:0;font:700 7px/10px monospace;color:#cfcfcf;text-align:center}
-.term-title{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.term-win{display:flex;height:100%}
-.term-win i{font-style:normal;width:44px;display:grid;place-items:center;font-size:12px;color:#cfcfcf}
-.term-out{flex:1;overflow:hidden;padding:10px 12px;color:#cccccc;font-size:clamp(.78rem,2.3vw,1rem);line-height:1.4;white-space:pre-wrap;word-break:break-all}
-.term-out .ok{color:#3dff8a}
-.term-out .dim{color:#8a8a8a}
-.term-cur{display:inline-block;width:.6em;height:1.05em;margin-left:1px;vertical-align:text-bottom;background:#cccccc;animation:introBlink 1s steps(1,end) infinite}
-@media (max-width:520px){.term-win i{width:32px}}
 
 /* botones animados con anime.js: la escala la maneja el script, no la transición CSS */
 .ax-btn{transition:border-color .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease}
