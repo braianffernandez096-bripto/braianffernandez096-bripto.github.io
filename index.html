@@ -26,6 +26,7 @@
   <script src="js/glass-fx.js" defer></script>
   <script src="js/anim.js" defer></script>
   <script src="js/chain-sim.js" defer></script>
+  <script src="js/certs.js" defer></script>
 </head>
 <body>
   <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Pantalla de bienvenida">
@@ -117,7 +118,7 @@
             <div class="stat"><b data-count="5">5</b><span>proyectos documentados en GitHub</span></div>
             <div class="stat"><b data-count="12">12</b><span>técnicas MITRE ATT&amp;CK mapeadas en el Threat Hunting Lab</span></div>
             <div class="stat"><b data-count="9">9</b><span>validadas de punta a punta con telemetría real</span></div>
-            <div class="stat"><b data-count="1">1</b><span>certificación obtenida: Google Cybersecurity</span></div>
+            <div class="stat"><b data-count="6">6</b><span>certificados: Google Cybersecurity, TryHackMe y Udemy</span></div>
           </div>
 
           <!-- Elemento destacado: la cadena de ataque de mi SOC Full Attack Chain Lab (se genera con js/script.js) -->
@@ -169,7 +170,7 @@
           <dl class="quick">
             <div><dt>Enfoque</dt><dd>SOC, detección de amenazas, threat hunting y respuesta a incidentes</dd></div>
             <div><dt>Herramientas principales</dt><dd>Wazuh, Elastic Stack, Sysmon, Wireshark, Suricata, n8n, Python</dd></div>
-            <div><dt>Certificación</dt><dd>Google Cybersecurity Certificate</dd></div>
+            <div><dt>Certificaciones</dt><dd>Google Cybersecurity Certificate; rutas SOC Level 1, Jr Penetration Tester y AI Security de TryHackMe</dd></div>
             <div><dt>Evidencia</dt><dd>5 proyectos personales documentados en GitHub</dd></div>
           </dl>
         </div>
@@ -786,36 +787,83 @@
       </div>
     </section>
 
-    <!-- 5. FORMACIÓN: solo certificaciones obtenidas. Si empezás una nueva, creá un grupo "En curso". -->
+    <!-- 5. FORMACIÓN: certificados obtenidos. Las imágenes y los PDF están en assets/. -->
     <section id="formacion" class="block" aria-labelledby="titulo-formacion">
       <div class="container reveal">
         <p class="kick">Aprendizaje</p>
         <h2 id="titulo-formacion">Formación y certificaciones</h2>
-
-        <div class="two-col">
-          <div class="glass">
-            <h3>Certificaciones</h3>
-            <ul class="entries">
-              <li>
-                <p class="entry-title">Google Cybersecurity Certificate</p>
-                <p class="entry-meta">Diciembre 2025 a febrero 2026</p>
-              </li>
-            </ul>
-          </div>
-          <div class="glass">
-            <h3>Formación complementaria</h3>
-            <ul class="entries">
-              <li>
-                <p class="entry-title">ISO 27001: Implementando Seguridad de la Información</p>
-                <p class="entry-meta">Curso en Udemy, diciembre 2025</p>
-              </li>
-              <li>
-                <p class="entry-title">TryHackMe</p>
-                <p class="entry-meta">Rutas de aprendizaje de ciberseguridad ofensiva y defensiva: Pre Security, Cyber Security 101 y SOC Level 1 (completadas y en curso)</p>
-              </li>
-            </ul>
-          </div>
-        </div>
+        <p class="section-intro">Certificados que obtuve, del más relevante para un puesto SOC al curso más general. Tocá uno para verlo en tamaño completo.</p>
+        <ul class="certs" id="certs">
+          <li class="glass cert" data-cert="google-cybersecurity" data-ratio="1.2941" data-title="Google Cybersecurity Certificate" data-meta="Google · Coursera · 7 de febrero de 2026 · 9 cursos" data-verify="https://coursera.org/verify/professional-cert/M7GS99PLLM5I">
+            <button type="button" class="cert-view" aria-label="Ver en tamaño completo: Google Cybersecurity Certificate">
+              <img src="assets/cert-thumb-google-cybersecurity.webp" width="520" height="402" loading="lazy" decoding="async" alt="">
+            </button>
+            <div class="cert-body">
+              <span class="cert-kind">Certificado profesional</span>
+              <h3>Google Cybersecurity Certificate</h3>
+              <p class="entry-meta">Google · Coursera · 7 de febrero de 2026 · 9 cursos</p>
+              <p class="cert-links"><a href="https://coursera.org/verify/professional-cert/M7GS99PLLM5I" target="_blank" rel="noopener noreferrer">Verificar ↗<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a> <a href="assets/certificado-google-cybersecurity.pdf" download>Descargar PDF</a></p>
+            </div>
+          </li>
+          <li class="glass cert" data-cert="thm-soc-level-1" data-ratio="1.4121" data-title="SOC Level 1" data-meta="TryHackMe · 25 de septiembre de 2026 · 65 h 29 min">
+            <button type="button" class="cert-view" aria-label="Ver en tamaño completo: SOC Level 1">
+              <img src="assets/cert-thumb-thm-soc-level-1.webp" width="520" height="368" loading="lazy" decoding="async" alt="">
+            </button>
+            <div class="cert-body">
+              <span class="cert-kind">Ruta de aprendizaje</span>
+              <h3>SOC Level 1</h3>
+              <p class="entry-meta">TryHackMe · 25 de septiembre de 2026 · 65 h 29 min</p>
+              <p class="cert-id">ID: THM-G5KVLF30NY</p>
+              <p class="cert-links"><a href="assets/certificado-thm-soc-level-1.pdf" download>Descargar PDF</a></p>
+            </div>
+          </li>
+          <li class="glass cert" data-cert="thm-jr-penetration-tester" data-ratio="1.4121" data-title="Jr Penetration Tester" data-meta="TryHackMe · 27 de diciembre de 2025 · 30 h 40 min">
+            <button type="button" class="cert-view" aria-label="Ver en tamaño completo: Jr Penetration Tester">
+              <img src="assets/cert-thumb-thm-jr-penetration-tester.webp" width="520" height="368" loading="lazy" decoding="async" alt="">
+            </button>
+            <div class="cert-body">
+              <span class="cert-kind">Ruta de aprendizaje</span>
+              <h3>Jr Penetration Tester</h3>
+              <p class="entry-meta">TryHackMe · 27 de diciembre de 2025 · 30 h 40 min</p>
+              <p class="cert-id">ID: THM-MPHOSP3565</p>
+              <p class="cert-links"><a href="assets/certificado-thm-jr-penetration-tester.pdf" download>Descargar PDF</a></p>
+            </div>
+          </li>
+          <li class="glass cert" data-cert="thm-ai-security" data-ratio="1.6457" data-title="AI Security" data-meta="TryHackMe · 20 de noviembre de 2026 · 19 h 15 min">
+            <button type="button" class="cert-view" aria-label="Ver en tamaño completo: AI Security">
+              <img src="assets/cert-thumb-thm-ai-security.webp" width="520" height="316" loading="lazy" decoding="async" alt="">
+            </button>
+            <div class="cert-body">
+              <span class="cert-kind">Ruta de aprendizaje</span>
+              <h3>AI Security</h3>
+              <p class="entry-meta">TryHackMe · 20 de noviembre de 2026 · 19 h 15 min</p>
+              <p class="cert-links"><a href="assets/certificado-thm-ai-security.pdf" download>Descargar PDF</a></p>
+            </div>
+          </li>
+          <li class="glass cert" data-cert="udemy-hacking-etico" data-ratio="1.3511" data-title="Curso completo de Hacking Ético y Ciberseguridad" data-meta="Udemy · Santiago Hernández · 7 de octubre de 2025 · 21,5 h" data-verify="https://ude.my/UC-f924489b-0f6b-4aab-a22a-70992f506873">
+            <button type="button" class="cert-view" aria-label="Ver en tamaño completo: Curso completo de Hacking Ético y Ciberseguridad">
+              <img src="assets/cert-thumb-udemy-hacking-etico.webp" width="520" height="385" loading="lazy" decoding="async" alt="">
+            </button>
+            <div class="cert-body">
+              <span class="cert-kind">Curso</span>
+              <h3>Curso completo de Hacking Ético y Ciberseguridad</h3>
+              <p class="entry-meta">Udemy · Santiago Hernández · 7 de octubre de 2025 · 21,5 h</p>
+              <p class="cert-links"><a href="https://ude.my/UC-f924489b-0f6b-4aab-a22a-70992f506873" target="_blank" rel="noopener noreferrer">Verificar ↗<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></p>
+            </div>
+          </li>
+          <li class="glass cert" data-cert="udemy-iso-27001" data-ratio="1.3432" data-title="ISO 27001: Implementando Seguridad de la Información" data-meta="Udemy · Grover Vásquez · 3 de diciembre de 2025 · 10 h" data-verify="https://ude.my/UC-385764cf-6c98-472e-a8c5-018fde9004f8">
+            <button type="button" class="cert-view" aria-label="Ver en tamaño completo: ISO 27001: Implementando Seguridad de la Información">
+              <img src="assets/cert-thumb-udemy-iso-27001.webp" width="520" height="387" loading="lazy" decoding="async" alt="">
+            </button>
+            <div class="cert-body">
+              <span class="cert-kind">Curso</span>
+              <h3>ISO 27001: Implementando Seguridad de la Información</h3>
+              <p class="entry-meta">Udemy · Grover Vásquez · 3 de diciembre de 2025 · 10 h</p>
+              <p class="cert-links"><a href="https://ude.my/UC-385764cf-6c98-472e-a8c5-018fde9004f8" target="_blank" rel="noopener noreferrer">Verificar ↗<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></p>
+            </div>
+          </li>
+        </ul>
+        <p class="certs-note">En TryHackMe también trabajé las rutas Pre Security y Cyber Security 101.</p>
       </div>
     </section>
 
@@ -872,6 +920,14 @@
       <input type="text" id="palIn" placeholder="Escribí una sección, un proyecto o una habilidad…" aria-controls="palList" autocomplete="off">
       <ul id="palList" role="listbox"></ul>
     </div>
+  </div>
+  <!-- certificado en tamaño completo -->
+  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <figure class="lb-fig">
+      <img id="lbImg" src="assets/cert-thumb-google-cybersecurity.webp" alt="">
+      <figcaption><span><b id="lbTitle"></b> <span id="lbMeta"></span></span><a id="lbVerify" href="#" target="_blank" rel="noopener noreferrer">Verificar ↗</a></figcaption>
+    </figure>
+    <button type="button" class="lb-x" id="lbX" aria-label="Cerrar">✕</button>
   </div>
   <div class="toast" id="toast" hidden role="status"></div>
 </body>

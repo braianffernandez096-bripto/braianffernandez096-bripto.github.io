@@ -157,3 +157,13 @@ body.in-screen .dk-spots{opacity:0;pointer-events:none}
 .dk-light figcaption{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;font-size:.85rem;color:var(--ink-2)}
 .dk-light-x{position:fixed;top:14px;right:14px;width:38px;height:38px;background:var(--glass)}
 .dk-light[hidden],.dk-card[hidden],.os[hidden],.dk-toast[hidden]{display:none!important}
+
+/* tarjeta de certificados */
+.ck-kind{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;background:rgba(45,212,191,.14);color:var(--accent);margin-bottom:6px}
+.ck-thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.ck-thumb{padding:0;border:1px solid var(--line-2);border-radius:7px;overflow:hidden;background:#1b2433;cursor:pointer;aspect-ratio:4/3}
+.ck-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:.7;transition:opacity .2s}
+.ck-thumb:hover img,.ck-thumb.on img{opacity:1}
+.ck-thumb.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(45,212,191,.35)}
+.dk-light a[hidden]{display:none}
+.dk-light img{background:#fff}

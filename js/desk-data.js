@@ -74,9 +74,86 @@
   ];
 
   var EDU = [
-    ["Google Cybersecurity Certificate", "Diciembre 2025 a febrero 2026"],
-    ["ISO 27001: Implementando Seguridad de la Información", "Curso en Udemy, diciembre 2025"],
-    ["TryHackMe", "Rutas Pre Security, Cyber Security 101 y SOC Level 1 (completadas y en curso)"]
+    ["Google Cybersecurity Certificate", "Google · Coursera, 7 de febrero de 2026"],
+    ["SOC Level 1 (TryHackMe)", "Ruta de aprendizaje, 25 de septiembre de 2026"],
+    ["Jr Penetration Tester (TryHackMe)", "Ruta de aprendizaje, 27 de diciembre de 2025"],
+    ["AI Security (TryHackMe)", "Ruta de aprendizaje, 20 de noviembre de 2026"],
+    ["Curso completo de Hacking Ético y Ciberseguridad", "Udemy, 7 de octubre de 2025"],
+    ["ISO 27001: Implementando Seguridad de la Información", "Udemy, 3 de diciembre de 2025"]
+  ];
+  var CERTS = [
+    {
+      "id": "google-cybersecurity",
+      "t": "Google Cybersecurity Certificate",
+      "kind": "Certificado profesional",
+      "org": "Google · Coursera",
+      "date": "7 de febrero de 2026",
+      "extra": "9 cursos",
+      "ratio": 1.2941,
+      "verify": "https://coursera.org/verify/professional-cert/M7GS99PLLM5I",
+      "pdf": "assets/certificado-google-cybersecurity.pdf",
+      "cid": ""
+    },
+    {
+      "id": "thm-soc-level-1",
+      "t": "SOC Level 1",
+      "kind": "Ruta de aprendizaje",
+      "org": "TryHackMe",
+      "date": "25 de septiembre de 2026",
+      "extra": "65 h 29 min",
+      "ratio": 1.4121,
+      "verify": "",
+      "pdf": "assets/certificado-thm-soc-level-1.pdf",
+      "cid": "THM-G5KVLF30NY"
+    },
+    {
+      "id": "thm-jr-penetration-tester",
+      "t": "Jr Penetration Tester",
+      "kind": "Ruta de aprendizaje",
+      "org": "TryHackMe",
+      "date": "27 de diciembre de 2025",
+      "extra": "30 h 40 min",
+      "ratio": 1.4121,
+      "verify": "",
+      "pdf": "assets/certificado-thm-jr-penetration-tester.pdf",
+      "cid": "THM-MPHOSP3565"
+    },
+    {
+      "id": "thm-ai-security",
+      "t": "AI Security",
+      "kind": "Ruta de aprendizaje",
+      "org": "TryHackMe",
+      "date": "20 de noviembre de 2026",
+      "extra": "19 h 15 min",
+      "ratio": 1.6457,
+      "verify": "",
+      "pdf": "assets/certificado-thm-ai-security.pdf",
+      "cid": ""
+    },
+    {
+      "id": "udemy-hacking-etico",
+      "t": "Curso completo de Hacking Ético y Ciberseguridad",
+      "kind": "Curso",
+      "org": "Udemy · Santiago Hernández",
+      "date": "7 de octubre de 2025",
+      "extra": "21,5 h",
+      "ratio": 1.3511,
+      "verify": "https://ude.my/UC-f924489b-0f6b-4aab-a22a-70992f506873",
+      "pdf": "",
+      "cid": ""
+    },
+    {
+      "id": "udemy-iso-27001",
+      "t": "ISO 27001: Implementando Seguridad de la Información",
+      "kind": "Curso",
+      "org": "Udemy · Grover Vásquez",
+      "date": "3 de diciembre de 2025",
+      "extra": "10 h",
+      "ratio": 1.3432,
+      "verify": "https://ude.my/UC-385764cf-6c98-472e-a8c5-018fde9004f8",
+      "pdf": "",
+      "cid": ""
+    }
   ];
 
   var CONTACT = [
@@ -140,6 +217,6 @@
   ];
 
   window.DESK = { PROJECTS: PROJECTS, ABOUT: ABOUT, SKILLS: SKILLS, EDU: EDU, CONTACT: CONTACT,
-    FLAGS: FLAGS, POSTIT: POSTIT, ALERTS: ALERTS, CHAIN: CHAIN,
+    FLAGS: FLAGS, POSTIT: POSTIT, ALERTS: ALERTS, CHAIN: CHAIN, CERTS: CERTS,
     CHAIN_GH: GH + "SOC-Full-Attack-Chain-LAB" };
 })();

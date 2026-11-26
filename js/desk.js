@@ -84,7 +84,7 @@
   // paneles acústicos hexagonales
   var hexG = new T.CylinderGeometry(0.16, 0.16, 0.03, 6);
   var hexM = mat(0x121a26, 0.9), hexA = mat(0x0f3b38, 0.7);
-  [[1.55, 1.55], [1.83, 1.71], [1.83, 1.39], [2.11, 1.55], [2.11, 1.87], [-2.1, 1.25], [-2.38, 1.41], [-2.1, 1.57]].forEach(function (p, i) {
+  [[2.2, 1.45], [2.48, 1.61], [2.48, 1.29], [2.76, 1.45], [2.76, 1.77], [-2.1, 1.25], [-2.38, 1.41], [-2.1, 1.57]].forEach(function (p, i) {
     var h = new T.Mesh(hexG, i % 3 === 1 ? hexA : hexM);
     h.rotation.x = Math.PI / 2; h.rotation.y = Math.PI / 6; h.position.set(p[0], p[1], -1.23); scene.add(h);
   });
@@ -114,35 +114,32 @@
   var shield = new T.Mesh(new T.ExtrudeGeometry(shieldS, { depth: 0.02, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.006, bevelSegments: 2 }), mat(0x0fa596, 0.35, 0.6));
   shield.position.set(-1.45, 1.74, -1.12); scene.add(shield);
 
-  // cuadro: certificado
-  var cert = canvasTex(640, 448, function (g, w, h) {
-    g.fillStyle = "#f4f1ea"; g.fillRect(0, 0, w, h);
-    g.strokeStyle = "#0f766e"; g.lineWidth = 10; g.strokeRect(22, 22, w - 44, h - 44);
-    g.fillStyle = "#0f172a"; g.textAlign = "center";
-    g.font = "600 26px Georgia, serif"; g.fillText("CERTIFICADO", w / 2, 110);
-    g.font = "700 38px Georgia, serif"; g.fillText("Google Cybersecurity", w / 2, 190); g.fillText("Certificate", w / 2, 236);
-    g.font = "26px Georgia, serif"; g.fillStyle = "#334155"; g.fillText("Braian Fernandez", w / 2, 310);
-    g.font = "20px Georgia, serif"; g.fillText("Diciembre 2025 a febrero 2026", w / 2, 352);
-  });
-  var CW = 0.52, CH = 0.402; // proporción del certificado real (carta apaisada)
-  var certG = new T.Group(); certG.position.set(1.0, 1.76, -1.22); scene.add(certG);
-  box(CW + 0.06, CH + 0.06, 0.025, mat(0x1b1410, 0.5), 0, 0, 0, certG);
-  box(CW + 0.02, CH + 0.02, 0.004, mat(0xf4f1ea, 0.9), 0, 0, 0.012, certG).castShadow = false; // paspartú
-  var certM = new T.MeshBasicMaterial({ map: cert.t, toneMapped: false });
-  var certP = plane(CW, CH, certM, certG); certP.position.z = 0.0145;
-  if (window.DESK_CERT) {
-    new T.TextureLoader().load(window.DESK_CERT, function (tx) {
+  // pared de certificados: el de Google grande y el resto en marcos chicos
+  var CERTS = D.CERTS || [], certFrames = [], certSel = 0;
+  var LAYOUT = [[1.0, 1.76, 0.402], [1.53, 1.97, 0.15], [1.53, 1.76, 0.15], [1.53, 1.55, 0.15], [1.86, 1.865, 0.15], [1.86, 1.655, 0.15]];
+  CERTS.forEach(function (c, i) {
+    var L = LAYOUT[i]; if (!L) return;
+    var H = L[2], W = H * c.ratio, bd = i === 0 ? 0.03 : 0.016;
+    var g = new T.Group(); g.position.set(L[0], L[1], -1.22); scene.add(g);
+    box(W + 2 * bd, H + 2 * bd, 0.022, mat(i === 0 ? 0x1b1410 : 0x14161c, 0.5, i ? 0.4 : 0), 0, 0, 0, g);
+    var m = new T.MeshBasicMaterial({ color: 0x2a3446, toneMapped: false });
+    var p = plane(W, H, m, g); p.position.z = 0.0125;
+    var src = window.DESK_CERTS && window.DESK_CERTS[c.id];
+    if (src) new T.TextureLoader().load(src, function (tx) {
       tx.encoding = T.sRGBEncoding; tx.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      certM.map = tx; certM.color.setScalar(0.92); certM.needsUpdate = true;
+      m.map = tx; m.color.setScalar(0.92); m.needsUpdate = true;
     });
-  }
+    g.traverse(function (o) { o.userData.certIdx = i; });
+    certFrames.push({ g: g, p: p, W: W, H: H });
+  });
   function certFit() {
-    var c = new T.Vector3(); certP.getWorldPosition(c);
+    var f = certFrames[certSel], c = new T.Vector3(); f.p.getWorldPosition(c);
     var tn = Math.tan(camera.fov * Math.PI / 360), narrow = camera.aspect < 0.8;
-    var d = Math.max(CH / ((narrow ? 0.4 : 0.6) * 2 * tn), CW / (0.92 * 2 * tn * camera.aspect));
+    var d = Math.max(f.H / ((narrow ? 0.4 : 0.6) * 2 * tn), f.W / (0.92 * 2 * tn * camera.aspect));
     var off = 2 * d * tn * (narrow ? 0.22 : 0.13);
     return { pos: new T.Vector3(c.x, c.y - off, c.z + d), tgt: new T.Vector3(c.x, c.y - off, c.z) };
   }
+
 
   /* ---------- escritorio ---------- */
   var DY = 0.74;
@@ -492,7 +489,7 @@
     { id: "alerts", label: "Alertas", hint: "Monitor de alertas", obj: [mon2], cam: [-0.45, DY + 0.5, 0.65], tgt: [-0.98, DY + 0.45, -0.12], card: cardAlerts },
     { id: "tower", label: "Torre", hint: "Ver especificaciones", obj: [tower], cam: [0.45, DY + 0.55, 1.05], tgt: [1.0, DY + 0.25, -0.12], card: cardTower },
     { id: "phone", label: "Celular", hint: "Contacto", obj: [phone], cam: [0.82, DY + 0.55, 0.62], tgt: [0.82, DY, 0.24], card: cardPhone },
-    { id: "cert", label: "Certificado", hint: "Ver mi certificado", obj: [certG], fit: certFit, card: cardCert },
+    { id: "cert", label: "Certificados", hint: "Ver mis certificados", obj: certFrames.map(function (f) { return f.g; }), fit: certFit, card: cardCert },
     { id: "mug", label: "Café", hint: "Una pausa", obj: [mug], cam: [-0.45, DY + 0.35, 0.65], tgt: [-0.62, DY + 0.05, 0.24], card: cardMug }
   ];
   var pickables = [];
@@ -610,29 +607,64 @@
     });
     b.appendChild(dl);
   }
-  var CERT_URL = "https://coursera.org/verify/professional-cert/M7GS99PLLM5I";
+  var ck = {};
   function cardCert(b) {
     card.classList.add("wide");
     var colA = el("div", "ak-col"), colB = el("div", "ak-col");
     b.appendChild(colA); b.appendChild(colB);
-    colA.appendChild(el("h2", "", "Google Cybersecurity Certificate"));
-    colA.appendChild(el("p", "", "Certificado profesional de Google en Coursera: 9 cursos, completado el 7 de febrero de 2026."));
-    colA.appendChild(el("p", "dk-muted", "También: " + D.EDU.slice(1).map(function (e) { return e[0]; }).join(" · ")));
-    var a = el("div", "dk-acts");
-    a.appendChild(btn("Ver en tamaño completo", openLight, true));
-    var v = el("a", "dk-btn", "Verificar en Coursera ↗"); v.href = CERT_URL; v.target = "_blank"; v.rel = "noopener noreferrer"; a.appendChild(v);
-    var pdf = el("a", "dk-btn", "Descargar PDF"); pdf.href = "assets/certificado-google-cybersecurity.pdf"; pdf.setAttribute("download", ""); a.appendChild(pdf);
-    colB.appendChild(a);
+    ck.kind = el("span", "ck-kind"); ck.h = el("h2"); ck.meta = el("p"); ck.id = el("p", "dk-muted");
+    colA.appendChild(ck.kind); colA.appendChild(ck.h); colA.appendChild(ck.meta); colA.appendChild(ck.id);
+    var th = el("div", "ck-thumbs"); ck.thumbs = [];
+    CERTS.forEach(function (c, i) {
+      var t = el("button", "ck-thumb"); t.type = "button"; t.title = c.t; t.setAttribute("aria-label", "Ver " + c.t);
+      var im = document.createElement("img"); im.src = "assets/cert-thumb-" + c.id + ".webp"; im.alt = ""; t.appendChild(im);
+      t.addEventListener("click", function () { selectCert(i); });
+      th.appendChild(t); ck.thumbs.push(t);
+    });
+    colB.appendChild(th);
+    ck.acts = el("div", "dk-acts"); colB.appendChild(ck.acts);
+    updCertCard();
   }
-  var light = $("dkLight");
+  function updCertCard() {
+    if (!ck.h) return;
+    var c = CERTS[certSel];
+    ck.kind.textContent = c.kind + " · " + (certSel + 1) + " de " + CERTS.length;
+    ck.h.textContent = c.t;
+    ck.meta.textContent = c.org + " · " + c.date + " · " + c.extra;
+    ck.id.textContent = c.cid ? "ID del certificado: " + c.cid : "";
+    ck.thumbs.forEach(function (t, i) { t.classList.toggle("on", i === certSel); });
+    ck.acts.textContent = "";
+    ck.acts.appendChild(btn("Ver en tamaño completo", openLight, true));
+    if (c.verify) { var v = el("a", "dk-btn", "Verificar ↗"); v.href = c.verify; v.target = "_blank"; v.rel = "noopener noreferrer"; ck.acts.appendChild(v); }
+    if (c.pdf) { var pdf = el("a", "dk-btn", "Descargar PDF"); pdf.href = c.pdf; pdf.setAttribute("download", ""); ck.acts.appendChild(pdf); }
+  }
+  function selectCert(i) {
+    certSel = i; updCertCard();
+    var f = certFit();
+    flyTo(f.pos, f.tgt, function () { mode = "focus"; }, 700);
+  }
+  var light = $("dkLight"), lImg = $("dkLightImg"), lCap = $("dkLightCap"), lLink = $("dkLightLink");
   function openLight() {
+    var c = CERTS[certSel];
+    lImg.src = "assets/certificado-" + c.id + ".webp";
+    lImg.width = 1600; lImg.height = Math.round(1600 / c.ratio);
+    lImg.alt = "Certificado: " + c.t + ". " + c.org + ", " + c.date + ".";
+    lCap.textContent = c.t + " · " + c.org + " · " + c.date;
+    lLink.hidden = !c.verify; if (c.verify) lLink.href = c.verify;
+    light.setAttribute("aria-label", c.t);
     light.hidden = false; requestAnimationFrame(function () { light.classList.add("on"); });
     $("dkLightX").focus({ preventScroll: true });
   }
   function closeLight() { light.classList.remove("on"); light.hidden = true; }
   $("dkLightX").addEventListener("click", closeLight);
   light.addEventListener("click", function (e) { if (e.target === light) closeLight(); });
-  addEventListener("keydown", function (e) { if (e.key === "Escape" && !light.hidden) { e.stopImmediatePropagation(); closeLight(); } }, true);
+  addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !light.hidden) { e.stopImmediatePropagation(); closeLight(); return; }
+    if (mode === "focus" && ck.h && !card.hidden && card.classList.contains("wide") && ck.acts && (e.key === "ArrowRight" || e.key === "ArrowLeft") && light.hidden) {
+      if (!ck.thumbs[0] || !ck.thumbs[0].isConnected) return;
+      selectCert((certSel + (e.key === "ArrowRight" ? 1 : CERTS.length - 1)) % CERTS.length);
+    }
+  }, true);
   function cardMug(b) {
     b.appendChild(el("h2", "", "Café de guardia ☕"));
     b.appendChild(el("p", "", "El combustible del turno noche. Mientras se enfría: hay tres flags escondidas en este escritorio. ¿Ya las encontraste?"));
@@ -642,10 +674,12 @@
   /* ---------- puntero: arrastrar, zoom, hover y clic ---------- */
   var ray = new T.Raycaster(), ndc = new T.Vector2(), tip = $("dkTip");
   var drag = null, hover = null, pinch = null, pointers = {};
+  var pickCert = null;
   function pick(e) {
     ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
     ray.setFromCamera(ndc, camera);
     var h = ray.intersectObjects(pickables, false)[0];
+    pickCert = h && h.object.userData.certIdx != null ? h.object.userData.certIdx : null;
     return h ? h.object.userData.spot : null;
   }
   canvas.addEventListener("pointerdown", function (e) {
@@ -685,7 +719,7 @@
     var moved = drag.moved; drag = null; canvas.classList.remove("grab");
     if (moved < 6 && (mode === "orbit" || mode === "focus")) {
       var s = pick(e);
-      if (s) { tip.classList.remove("on"); activate(s); }
+      if (s) { tip.classList.remove("on"); if (s.id === "cert" && pickCert != null) certSel = pickCert; activate(s); }
       else if (mode === "focus") goHome();
     }
   }
