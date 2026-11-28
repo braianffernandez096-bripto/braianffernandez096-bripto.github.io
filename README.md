@@ -2,7 +2,7 @@
 
 **Sitio:** https://braianffernandez096-bripto.github.io
 
-![Escritorio 3D del portfolio: monitor con Portfolio OS, monitor de alertas, laptop, torre RGB y pared de certificados](assets/readme-escritorio-3d.webp)
+![Escritorio 3D del portfolio: monitor con Portfolio OS, monitor de alertas, laptop, gabinete gamer de vidrio con sus componentes y pared de certificados](assets/readme-escritorio-3d.webp)
 
 Portfolio personal orientado a un puesto de **Analista SOC L1**: detección de amenazas, threat hunting y respuesta a incidentes. Reúne mis laboratorios documentados en GitHub y los presenta de dos formas:
 
@@ -24,7 +24,7 @@ Es un sitio 100 % estático (HTML, CSS y JavaScript), sin frameworks, sin paso d
 - **Accesibilidad:** buscador con `Ctrl K`, tema claro/oscuro, tres niveles de movimiento y respeto de `prefers-reduced-motion`.
 
 ### Escritorio 3D
-- **Escena:** escritorio gamer modelado con código (sin modelos 3D descargados), con torre RGB, teclado mecánico, monitor, laptop, celular y el certificado en la pared.
+- **Escena:** escritorio gamer modelado con código (sin modelos 3D descargados): madera, reflejos del entorno, teclado mecánico con RGB, planta, y un gabinete gamer de vidrio templado: al tocarlo se desliza a la orilla del escritorio y gira para mostrar la placa madre, la refrigeración líquida con pantalla, las memorias DDR5 iluminadas, la placa de video en montaje vertical, la fuente y un cableado prolijo.
 - **Portfolio OS:** al tocar el monitor, la cámara entra a la pantalla y aparece un sistema operativo con ventanas: Proyectos, Sobre mí, Habilidades, Formación, Contacto y Terminal.
 - **Terminal simulada:** `ls -a`, `cat`, `grep`, `base64 -d`, `neofetch`, autocompletado con Tab e historial.
 - **Mini CTF:** tres flags escondidas en el escritorio, como un archivo oculto, un post-it codificado y un `auth.log` con un ataque de fuerza bruta. Se envían con `submit FLAG{...}`.

@@ -406,7 +406,7 @@
         var y = drops[i] * FS;
         if (y > 0) {
           var ch = CH[(Math.random() * CH.length) | 0];
-          ctx.fillStyle = Math.random() < 0.1 ? (light ? "#0a8f4a" : "#3dff8a") : (light ? "rgba(10,120,110,0.9)" : "rgba(34,200,190,0.8)");
+          ctx.fillStyle = Math.random() < 0.1 ? (light ? "#05603a" : "#3dff8a") : (light ? "rgba(6,95,86,0.95)" : "rgba(34,200,190,0.8)");
           ctx.fillText(ch, i * FS, y);
         }
         if (y > H && Math.random() > 0.975) drops[i] = Math.random() * -14;

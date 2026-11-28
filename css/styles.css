@@ -6,12 +6,12 @@
    ========================================================================== */
 
 :root{
-  --bg:#eef2f8; --surface:rgba(255,255,255,.82); --solid:#fff; --surface-2:#f1f4fa; --surface-3:#e5ebf4;
-  --ink:#0b1424; --ink-2:#4a5a73; --ink-3:#6b7a92; --line:rgba(15,30,60,.12); --line-2:rgba(15,30,60,.22);
-  --brand:#0b2545; --accent:#0a8a7d; --accent-2:#5457e0; --accent-ink:#031f1c; --focus:#2563eb;
-  --red:#c0392b; --amber:#b45309; --green:#1f7a5a;
-  --shadow:0 1px 2px rgba(15,23,42,.06),0 12px 32px rgba(15,23,42,.08);
-  --shadow-lg:0 24px 60px rgba(15,23,42,.18);
+  --bg:#dfe6ef; --surface:rgba(255,255,255,.9); --solid:#fff; --surface-2:#f3f6fa; --surface-3:#e3e9f1;
+  --ink:#0a1322; --ink-2:#2c3a4f; --ink-3:#4a586d; --line:rgba(15,30,60,.16); --line-2:rgba(15,30,60,.3);
+  --brand:#0b2545; --accent:#0b7a6e; --accent-2:#4338ca; --accent-ink:#ffffff; --focus:#2563eb;
+  --red:#b42318; --amber:#a14a05; --green:#17694c;
+  --shadow:0 1px 2px rgba(15,23,42,.08),0 10px 28px rgba(15,23,42,.11);
+  --shadow-lg:0 18px 44px rgba(15,23,42,.15);
   --glow:rgba(15,165,150,.5); --radius:20px; --header-h:62px;
   --mono:ui-monospace,"Cascadia Code",Consolas,"SF Mono",monospace;
 }
@@ -26,11 +26,11 @@
   }
 }
 html[data-theme="light"]{
-  --bg:#eef2f8; --surface:rgba(255,255,255,.82); --solid:#fff; --surface-2:#f1f4fa; --surface-3:#e5ebf4;
-  --ink:#0b1424; --ink-2:#4a5a73; --ink-3:#6b7a92; --line:rgba(15,30,60,.12); --line-2:rgba(15,30,60,.22);
-  --brand:#0b2545; --accent:#0a8a7d; --accent-2:#5457e0; --accent-ink:#031f1c; --focus:#2563eb;
-  --red:#c0392b; --amber:#b45309; --green:#1f7a5a;
-  --shadow:0 1px 2px rgba(15,23,42,.06),0 12px 32px rgba(15,23,42,.08); --shadow-lg:0 24px 60px rgba(15,23,42,.18);
+  --bg:#dfe6ef; --surface:rgba(255,255,255,.9); --solid:#fff; --surface-2:#f3f6fa; --surface-3:#e3e9f1;
+  --ink:#0a1322; --ink-2:#2c3a4f; --ink-3:#4a586d; --line:rgba(15,30,60,.16); --line-2:rgba(15,30,60,.3);
+  --brand:#0b2545; --accent:#0b7a6e; --accent-2:#4338ca; --accent-ink:#ffffff; --focus:#2563eb;
+  --red:#b42318; --amber:#a14a05; --green:#17694c;
+  --shadow:0 1px 2px rgba(15,23,42,.08),0 10px 28px rgba(15,23,42,.11); --shadow-lg:0 18px 44px rgba(15,23,42,.15);
   --glow:rgba(15,165,150,.5);
 }
 html[data-theme="dark"]{
@@ -320,8 +320,8 @@ body.m-off .pxmark-shine,body.m-off .pxmark-cur{animation:none}
 
 /* ---- lluvia de código en el fondo de toda la página ---- */
 .page-rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.5}
-:root[data-theme="light"] .page-rain{opacity:.22}
-@media (prefers-color-scheme:light){:root[data-theme="auto"] .page-rain{opacity:.22}}
+:root[data-theme="light"] .page-rain{opacity:.5}
+@media (prefers-color-scheme:light){:root[data-theme="auto"] .page-rain{opacity:.5}}
 @media print{.page-rain{display:none}}
 
 /* ---- radar del hero (inspirado en un HUD de seguridad) ---- */
@@ -601,3 +601,35 @@ html.lb-open{overflow:hidden}
 .lb-x{position:fixed;top:14px;right:14px;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(15,23,42,.8);color:#fff;font-size:1rem;cursor:pointer}
 .lb-x:hover{border-color:#5eead4}
 @media print{.cert-view{display:none}.lb{display:none}}
+
+/* ===== modo claro: más contraste, fondos que se distinguen y textura sutil ===== */
+:root[data-theme="light"] body::before{background:radial-gradient(40% 35% at 15% 10%,rgba(15,165,150,.3),transparent 70%),radial-gradient(35% 30% at 85% 5%,rgba(79,70,229,.24),transparent 70%),radial-gradient(40% 40% at 70% 95%,rgba(236,72,153,.14),transparent 70%),var(--bg)}
+:root[data-theme="light"] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(15,30,60,.13) 1px,transparent 1.2px);background-size:22px 22px}
+:root[data-theme="light"] .glass{border:1px solid rgba(15,30,60,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(15,23,42,.06),0 14px 34px rgba(15,23,42,.11)}
+:root[data-theme="light"] .site-header{background:rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(15,30,60,.08),0 6px 18px rgba(15,23,42,.06)}
+:root[data-theme="light"] .tags li{background:#e8edf4;color:#1f2b3d;border-color:rgba(15,30,60,.16)}
+:root[data-theme="light"] .badge{background:#e3e9f1;color:#1f2b3d}
+:root[data-theme="light"] .stat{background:#f3f6fa;border-color:rgba(15,30,60,.16)}
+:root[data-theme="light"] .stat b{color:var(--ink)}
+:root[data-theme="light"] .kick{color:var(--accent)}
+:root[data-theme="light"] .contact-list li{background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+@media (prefers-color-scheme:light){
+:root[data-theme="auto"] body::before{background:radial-gradient(40% 35% at 15% 10%,rgba(15,165,150,.3),transparent 70%),radial-gradient(35% 30% at 85% 5%,rgba(79,70,229,.24),transparent 70%),radial-gradient(40% 40% at 70% 95%,rgba(236,72,153,.14),transparent 70%),var(--bg)}
+:root[data-theme="auto"] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(15,30,60,.13) 1px,transparent 1.2px);background-size:22px 22px}
+:root[data-theme="auto"] .glass{border:1px solid rgba(15,30,60,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(15,23,42,.06),0 14px 34px rgba(15,23,42,.11)}
+:root[data-theme="auto"] .site-header{background:rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(15,30,60,.08),0 6px 18px rgba(15,23,42,.06)}
+:root[data-theme="auto"] .tags li{background:#e8edf4;color:#1f2b3d;border-color:rgba(15,30,60,.16)}
+:root[data-theme="auto"] .badge{background:#e3e9f1;color:#1f2b3d}
+:root[data-theme="auto"] .stat{background:#f3f6fa;border-color:rgba(15,30,60,.16)}
+:root[data-theme="auto"] .stat b{color:var(--ink)}
+:root[data-theme="auto"] .kick{color:var(--accent)}
+:root[data-theme="auto"] .contact-list li{background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+}
+:root[data-theme="light"] .sim-log{background:#f4f7fb;border-color:rgba(15,30,60,.18)}
+:root[data-theme="light"] .sn{background:#fff}
+:root[data-theme="light"] .sl{background:rgba(15,30,60,.25)}
+@media (prefers-color-scheme:light){
+:root[data-theme="auto"] .sim-log{background:#f4f7fb;border-color:rgba(15,30,60,.18)}
+:root[data-theme="auto"] .sn{background:#fff}
+:root[data-theme="auto"] .sl{background:rgba(15,30,60,.25)}
+}
